@@ -240,6 +240,7 @@ function showMessage(message, type) {
 // 4. START QR SCANNER
 // ==========================================
 
+
 async function startScanner() {
 
   const pin = document.getElementById("pin").value.trim();
@@ -249,43 +250,89 @@ async function startScanner() {
     return;
   }
 
-  if (scanner) return;
-
-  if (typeof Html5Qrcode === "undefined") {
-    showMessage("QR scanner library could not load. Check internet connection.", "error");
+  if (scanner) {
+    showMessage("Scanner is already running.", "waiting");
     return;
   }
 
-  scanner = new Html5Qrcode("reader");
+  if (typeof Html5Qrcode === "undefined") {
+    showMessage(
+      "QR library not loaded. Check your internet connection.",
+      "error"
+    );
+    return;
+  }
 
-  document.getElementById("startButton").disabled = true;
+  showMessage(
+    "STARTING CAMERA...\n\nPlease allow camera permission.",
+    "waiting"
+  );
+
+  const startButton = document.getElementById("startButton");
+  startButton.disabled = true;
+
+  const newScanner = new Html5Qrcode("reader");
 
   try {
 
-    await scanner.start(
-      { facingMode: "environment" },
+    const cameras = await Html5Qrcode.getCameras();
+
+    if (!cameras || cameras.length === 0) {
+      throw new Error("No camera found on this device.");
+    }
+
+    const backCamera =
+      cameras.find(camera =>
+        /back|rear|environment/i.test(camera.label)
+      );
+
+    const cameraId = backCamera
+      ? backCamera.id
+      : cameras[cameras.length - 1].id;
+
+    scanner = newScanner;
+
+    await newScanner.start(
+      cameraId,
       {
         fps: 10,
-        qrbox: { width: 250, height: 250 }
+        qrbox: {
+          width: 250,
+          height: 250
+        },
+        aspectRatio: 1
       },
-      onScanSuccess
+      onScanSuccess,
+      function() {
+        // Ignore unsuccessful frame detections.
+      }
     );
 
     showMessage(
-      "CAMERA ACTIVE\n\nPlease scan participant QR code.",
-      "waiting"
+      "✓ CAMERA ACTIVE\n\nScan participant QR code.",
+      "success"
     );
 
   } catch (error) {
 
+    console.error("Camera startup error:", error);
+
     scanner = null;
 
-    document.getElementById("startButton").disabled = false;
+    startButton.disabled = false;
 
     showMessage(
-      "Camera error: " + error,
+      "CAMERA START FAILED\n\n" +
+      (error.message || String(error)) +
+      "\n\nCheck camera permissions in Chrome.",
       "error"
     );
+
+    try {
+      await newScanner.clear();
+    } catch (clearError) {
+      console.warn(clearError);
+    }
 
   }
 
