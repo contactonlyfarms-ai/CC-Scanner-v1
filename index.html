@@ -176,7 +176,11 @@ button:disabled {
   </button>
 
   <div id="reader"></div>
-
+  
+<button onclick="testServerConnection()">
+  TEST SERVER CONNECTION
+</button>
+  
   <div id="result" class="waiting">
     Scanner not started.
   </div>
@@ -480,6 +484,84 @@ async function stopScanner() {
     );
 
   }
+
+}
+
+function testServerConnection() {
+
+  const pin = document.getElementById("pin").value.trim();
+
+  if (!pin) {
+    showMessage("Enter volunteer PIN first.", "error");
+    return;
+  }
+
+  showMessage("Testing GitHub-to-Google connection...", "waiting");
+
+  const callbackName = "ccTest_" + Date.now();
+  const script = document.createElement("script");
+
+  const params = new URLSearchParams({
+    action: "scan",
+    id: "CC-CST999999",
+    pin: pin,
+    callback: callbackName
+  });
+
+  let finished = false;
+
+  const timer = setTimeout(() => {
+    finish({
+      success: false,
+      message: "TIMEOUT: GitHub page did not receive the Google callback."
+    });
+  }, 20000);
+
+  function finish(data) {
+
+    if (finished) return;
+
+    finished = true;
+    clearTimeout(timer);
+
+    delete window[callbackName];
+
+    if (script.parentNode) {
+      script.parentNode.removeChild(script);
+    }
+
+    if (data && data.message === "Participant registration not found.") {
+
+      showMessage(
+        "✓ GITHUB CONNECTION SUCCESSFUL!\n\nGoogle Apps Script is responding correctly.\nPIN authentication successful.",
+        "success"
+      );
+
+    } else {
+
+      showMessage(
+        "SERVER RESPONSE:\n" +
+        (data && data.message ? data.message : JSON.stringify(data)),
+        "error"
+      );
+
+    }
+  }
+
+  window[callbackName] = finish;
+
+  script.onerror = function() {
+
+    finish({
+      success: false,
+      message: "SCRIPT LOAD ERROR: Google response could not be loaded into GitHub."
+    });
+
+  };
+
+  script.src = SCRIPT_URL + "?" + params.toString();
+
+  document.head.appendChild(script);
 
 }
 
