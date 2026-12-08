@@ -183,7 +183,6 @@ function startScanner() {
 
   });
 
-}
 
 function onScanSuccess(decodedText) {
 
@@ -191,11 +190,120 @@ function onScanSuccess(decodedText) {
     return;
   }
 
-  if (!/^CC-CST\d{6}$/.test(decodedText.trim())) {
-    showMessage("Invalid Cockroach Club QR code.",
-                "error");
+  const registrationId = decodedText.trim();
+
+  if (!/^CC-CST\d{6}$/.test(registrationId)) {
+    showMessage("Invalid Cockroach Club QR code.", "error");
     return;
   }
+
+  const pin = document.getElementById("pin").value.trim();
+
+  if (!pin) {
+    showMessage("Please enter volunteer PIN.", "error");
+    return;
+  }
+
+  processing = true;
+  lastScanned = registrationId;
+
+  showMessage("Connecting to attendance server...", "waiting");
+
+  const callbackName = "ccCallback_" + Date.now();
+
+  const params = new URLSearchParams();
+
+  params.append("action", "scan");
+  params.append("id", registrationId);
+  params.append("pin", pin);
+  params.append("callback", callbackName);
+  params.append("_", Date.now().toString());
+
+  const script = document.createElement("script");
+
+  script.async = true;
+  script.type = "text/javascript";
+
+  let finished = false;
+
+  const timeout = setTimeout(() => {
+    finish({
+      success: false,
+      message: "Server timeout. Please try again."
+    });
+  }, 45000);
+
+  function finish(data) {
+
+    if (finished) return;
+
+    finished = true;
+
+    clearTimeout(timeout);
+
+    delete window[callbackName];
+
+    if (script.parentNode) {
+      script.parentNode.removeChild(script);
+    }
+
+    processing = false;
+
+    if (data && data.success === true) {
+
+      showMessage(
+        "✓ ATTENDANCE SUCCESSFUL!\n\n" +
+        "Name: " + data.name + "\n" +
+        "Registration ID: " + data.id,
+        "success"
+      );
+
+    } else {
+
+      showMessage(
+        "✕ " +
+        (data && data.message
+          ? data.message
+          : "Invalid server response."),
+        "error"
+      );
+
+    }
+
+    setTimeout(() => {
+      lastScanned = "";
+    }, 3000);
+
+  }
+
+  window[callbackName] = finish;
+
+  script.onerror = function(event) {
+
+    console.error("Attendance server script failed:", event);
+    console.error("Request URL:", script.src);
+
+    finish({
+      success: false,
+      message: "Server script could not load. Check deployment URL and browser connection."
+    });
+
+  };
+
+  script.onload = function() {
+
+    if (!finished) {
+      console.warn("Server script loaded but callback was not received.");
+    }
+
+  };
+
+  script.src = SCRIPT_URL + "?" + params.toString();
+
+  document.head.appendChild(script);
+
+}
+
 
   processing = true;
   lastScanned = decodedText;
