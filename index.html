@@ -4,37 +4,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
 <title>Cockroach Club | Registration</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
 :root {
-  --gold: #d7ad55;
-  --dark: #111;
-  --panel: rgba(12,12,12,.91);
-  --muted: #bdbdbd;
+  --dark: #101a20;
+  --gold: #e8b957;
+  --light: #fffdf7;
+  --muted: #647078;
+  --green: #176b49;
+  --red: #b42318;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
   font-family: Arial, Helvetica, sans-serif;
-  color: white;
-  background:
-    linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.88)),
-    url("https://drive.google.com/thumbnail?id=1gphScywGqWhp7_wjNxJ_f13eb83Org_v&sz=w1600");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+  color: var(--dark);
+  background: linear-gradient(135deg, #101a20, #263a3c);
 }
 
-header {
+.poster-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .22;
+  z-index: -2;
+}
+
+.background-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(8, 16, 20, .88),
+    rgba(15, 32, 35, .78)
+  );
+  z-index: -1;
+}
+
+.page {
+  width: 100%;
+  max-width: 620px;
+  margin: auto;
+  padding: 24px 16px 40px;
+}
+
+.header {
   text-align: center;
-  padding: 24px 15px 12px;
+  color: white;
+  margin-bottom: 22px;
 }
 
 .logo {
@@ -42,297 +69,458 @@ header {
   height: 105px;
   object-fit: contain;
   border-radius: 50%;
-  background: rgba(255,255,255,.08);
+  background: white;
   padding: 5px;
+  display: block;
+  margin: 0 auto 12px;
+  border: 3px solid var(--gold);
 }
 
-h1 {
-  margin: 12px 0 5px;
-  color: var(--gold);
+.logo-fallback {
+  display: none;
+  width: 105px;
+  height: 105px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--dark);
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 900;
+  border: 3px solid white;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 29px;
   letter-spacing: 2px;
-  font-size: 28px;
+  color: var(--gold);
+}
+
+.header p {
+  margin: 8px 0 0;
+  color: white;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.card {
+  background: rgba(255, 253, 247, .97);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.35);
+}
+
+.card h2 {
+  text-align: center;
+  margin: 0 0 7px;
+  font-size: 24px;
 }
 
 .subtitle {
-  color: #ddd;
-  font-size: 13px;
-  letter-spacing: 2px;
-}
-
-.container {
-  width: min(94%, 540px);
-  margin: 20px auto 45px;
-  padding: 25px;
-  background: var(--panel);
-  border: 1px solid rgba(215,173,85,.55);
-  border-radius: 17px;
-  box-shadow: 0 15px 50px rgba(0,0,0,.55);
-}
-
-.section-title {
   text-align: center;
-  color: var(--gold);
-  font-size: 21px;
-  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
 }
 
 label {
   display: block;
-  margin: 15px 0 7px;
-  color: #eee;
-  font-size: 13px;
-  font-weight: bold;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 7px;
 }
 
 input, select {
   width: 100%;
-  padding: 14px;
-  border-radius: 8px;
-  border: 1px solid #555;
-  background: #1d1d1d;
-  color: white;
+  padding: 13px 14px;
+  border: 1px solid #cbd2d5;
+  border-radius: 9px;
+  background: white;
+  color: var(--dark);
   font-size: 16px;
   outline: none;
 }
 
 input:focus, select:focus {
-  border-color: var(--gold);
+  border-color: #b58a35;
+  box-shadow: 0 0 0 3px rgba(232,185,87,.2);
 }
 
 button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 22px;
   border: none;
-  border-radius: 8px;
-  background: var(--gold);
-  color: #111;
+  border-radius: 9px;
+  padding: 14px 18px;
+  width: 100%;
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 800;
   cursor: pointer;
+}
+
+.submit-button {
+  background: var(--gold);
+  color: #172126;
+  margin-top: 8px;
 }
 
 button:disabled {
   opacity: .6;
-  cursor: wait;
+  cursor: not-allowed;
 }
 
 .message {
   display: none;
-  padding: 13px;
-  margin-top: 17px;
+  padding: 12px;
   border-radius: 8px;
-  text-align: center;
+  margin: 15px 0;
+  font-size: 14px;
   line-height: 1.5;
 }
 
-.success {
+.message.error {
   display: block;
-  background: rgba(28,130,65,.2);
-  border: 1px solid #3ca966;
-  color: #a9f5c1;
+  background: #fde8e7;
+  color: var(--red);
 }
 
-.error {
+.message.success {
   display: block;
-  background: rgba(160,30,30,.2);
-  border: 1px solid #bd5151;
-  color: #ffb4b4;
+  background: #e4f5eb;
+  color: var(--green);
 }
 
-#result {
+.result {
   display: none;
   margin-top: 22px;
+  padding: 20px 12px;
+  border: 2px dashed #b58a35;
+  border-radius: 12px;
   text-align: center;
-  border-top: 1px solid #555;
-  padding-top: 20px;
+  background: #fff;
 }
 
-#qr {
-  width: 220px;
-  min-height: 220px;
-  padding: 10px;
-  margin: 15px auto;
-  background: white;
+.result h3 {
+  margin: 0 0 10px;
+  color: var(--green);
+}
+
+.registration-id {
+  display: inline-block;
+  font-size: 22px;
+  font-weight: 900;
+  color: #172126;
+  background: #f7edcf;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin: 8px 0 16px;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+#qrcode {
   display: flex;
   justify-content: center;
   align-items: center;
+  margin: 12px auto;
+  min-height: 170px;
 }
 
-#qr img, #qr canvas {
+#qrcode img, #qrcode canvas {
   max-width: 100%;
   height: auto;
 }
 
-.reg-id {
-  font-size: 25px;
-  color: var(--gold);
-  font-weight: bold;
-  letter-spacing: 1px;
+.download-button {
+  background: var(--green);
+  color: white;
+  margin-top: 12px;
 }
 
-.small {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-footer {
-  text-align: center;
-  padding: 15px;
-  color: #aaa;
-  font-size: 12px;
+.new-button {
+  background: #e9edf0;
+  color: #172126;
+  margin-top: 9px;
 }
 
 .attendance-link {
-  display: inline-block;
+  display: block;
+  text-align: center;
   color: var(--gold);
-  margin-top: 12px;
+  font-weight: 700;
   text-decoration: none;
-  font-size: 13px;
+  margin-top: 22px;
+  padding: 10px;
+}
+
+.footer {
+  text-align: center;
+  color: rgba(255,255,255,.75);
+  font-size: 12px;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 18px 12px 30px;
+  }
+
+  .card {
+    padding: 21px 17px;
+  }
+
+  .header h1 {
+    font-size: 25px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <img
-    class="logo"
-    src="https://drive.google.com/thumbnail?id=1mUdhWm6v8BW5h6MWbixnaqNC23X86xXl&sz=w500"
-    alt="Cockroach Club Logo"
-    onerror="this.style.display='none'"
-  >
-  <h1>COCKROACH CLUB</h1>
-  <div class="subtitle">REGISTRATION PORTAL</div>
-</header>
+<img
+  class="poster-background"
+  src="https://drive.google.com/thumbnail?id=1gphScywGqWhp7_wjNxJ_f13eb83Org_v&sz=w1600"
+  alt=""
+  onerror="this.style.display='none'"
+>
 
-<main class="container">
-  <h2 class="section-title">PARTICIPANT REGISTRATION</h2>
+<div class="background-overlay"></div>
 
-  <form id="registrationForm">
+<main class="page">
 
-    <label for="fullName">Full Name *</label>
-    <input id="fullName" type="text" maxlength="100"
-      placeholder="Enter your full name" required>
+  <header class="header">
+    <img
+      id="clubLogo"
+      class="logo"
+      src="https://drive.google.com/thumbnail?id=1mUdhWm6v8BW5h6MWbixnaqNC23X86xXl&sz=w500"
+      alt="Cockroach Club Logo"
+      onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';"
+    >
 
-    <label for="mobileNumber">Mobile Number *</label>
-    <input id="mobileNumber" type="tel"
-      inputmode="numeric" maxlength="10"
-      pattern="[0-9]{10}"
-      placeholder="10-digit mobile number" required>
+    <div id="logoFallback" class="logo-fallback">
+      CC
+    </div>
 
-    <label for="age">Age *</label>
-    <input id="age" type="number" min="1" max="120"
-      placeholder="Enter your age" required>
+    <h1>COCKROACH CLUB</h1>
+    <p>OFFICIAL PARTICIPANT REGISTRATION</p>
+  </header>
 
-    <label for="gender">Gender *</label>
-    <select id="gender" required>
-      <option value="">Select gender</option>
-      <option value="Male">Male</option>
-      <option value="Female">Female</option>
-      <option value="Other">Other</option>
-      <option value="Prefer not to say">Prefer not to say</option>
-    </select>
+  <section class="card">
 
-    <label for="location">Location *</label>
-    <input id="location" type="text" maxlength="100"
-      placeholder="City / Area" required>
-
-    <button type="submit" id="submitButton">
-      SUBMIT REGISTRATION
-    </button>
-  </form>
-
-  <div id="message" class="message"></div>
-
-  <section id="result">
-    <h3 style="color:#d7ad55">REGISTRATION SUCCESSFUL</h3>
-    <p class="small">Your Registration ID</p>
-    <div class="reg-id" id="registrationId"></div>
-    <p id="participantName"></p>
-    <p class="small">Your personal QR code</p>
-    <div id="qr"></div>
-    <p class="small">
-      Save this QR code and show it to the volunteer
-      at the Cockroach Club attendance counter.
+    <h2>Participant Registration</h2>
+    <p class="subtitle">
+      Please complete the form carefully.
     </p>
-    <button type="button" id="downloadButton">
-      DOWNLOAD QR CODE
-    </button>
+
+    <form id="registrationForm">
+
+      <div class="form-group">
+        <label for="fullName">Full Name *</label>
+        <input
+          type="text"
+          id="fullName"
+          name="fullName"
+          placeholder="Enter your full name"
+          minlength="2"
+          maxlength="100"
+          autocomplete="name"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="mobileNumber">Mobile Number *</label>
+        <input
+          type="tel"
+          id="mobileNumber"
+          name="mobileNumber"
+          placeholder="10-digit mobile number"
+          inputmode="numeric"
+          maxlength="10"
+          pattern="[0-9]{10}"
+          autocomplete="tel"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age *</label>
+        <input
+          type="number"
+          id="age"
+          name="age"
+          placeholder="Enter your age"
+          min="1"
+          max="120"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="gender">Gender *</label>
+        <select id="gender" name="gender" required>
+          <option value="">Select gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="location">Location *</label>
+        <input
+          type="text"
+          id="location"
+          name="location"
+          placeholder="City / Town / Village"
+          maxlength="150"
+          autocomplete="address-level2"
+          required
+        >
+      </div>
+
+      <div id="message" class="message" role="alert"></div>
+
+      <button
+        type="submit"
+        id="submitButton"
+        class="submit-button"
+      >
+        SUBMIT REGISTRATION
+      </button>
+
+    </form>
+
+    <section id="result" class="result">
+
+      <h3>Registration Successful!</h3>
+
+      <p>Your Registration ID:</p>
+
+      <div id="registrationId" class="registration-id"></div>
+
+      <p>
+        Save this QR code. Show it to the Cockroach Club
+        volunteer during attendance verification.
+      </p>
+
+      <div id="qrcode"></div>
+
+      <button
+        type="button"
+        id="downloadButton"
+        class="download-button"
+      >
+        DOWNLOAD QR CODE
+      </button>
+
+      <button
+        type="button"
+        id="newRegistrationButton"
+        class="new-button"
+      >
+        NEW REGISTRATION
+      </button>
+
+    </section>
+
   </section>
 
-  <div style="text-align:center">
-    <a class="attendance-link" href="attendance.html">
-      Volunteer Attendance Login
-    </a>
-  </div>
+  <a class="attendance-link" href="attendance.html">
+    VOLUNTEER? OPEN ATTENDANCE SCANNER →
+  </a>
+
+  <footer class="footer">
+    COCKROACH CLUB<br>
+    Registration & Participant Management System
+  </footer>
+
 </main>
 
-<footer>
-  COCKROACH CLUB © 2026
-</footer>
-
 <script>
-"use strict";
+/* ==========================================
+   COCKROACH CLUB - REGISTRATION FRONTEND
+   Existing Google Apps Script backend
+========================================== */
 
-/*
- * EXISTING COCKROACH CLUB GOOGLE APPS SCRIPT WEB APP
- */
 const API_URL =
-"https://script.google.com/macros/s/AKfycbzC3mcNojnMsoPFJRgU5f25TIiXdwnNUQAxmZkco7KSPOU74AQ7YnzjCyBWbWqdNOPH3A/exec";
+  "https://script.google.com/macros/s/AKfycbzC3mcNojnMsoPFJRgU5f25TIiXdwnNUQAxmZkco7KSPOU74AQ7YnzjCyBWbWqdNOPH3A/exec";
 
 const form = document.getElementById("registrationForm");
-const message = document.getElementById("message");
 const submitButton = document.getElementById("submitButton");
-const result = document.getElementById("result");
+const messageBox = document.getElementById("message");
+const resultBox = document.getElementById("result");
+const qrBox = document.getElementById("qrcode");
 
-function showMessage(text, type) {
-  message.className = "message " + type;
-  message.textContent = text;
-  message.style.display = "block";
+let currentRegistrationId = "";
+
+/* Show message */
+function showMessage(message, type) {
+  messageBox.textContent = message;
+  messageBox.className = "message " + type;
 }
 
-function hideMessage() {
-  message.style.display = "none";
+/* Hide message */
+function clearMessage() {
+  messageBox.textContent = "";
+  messageBox.className = "message";
 }
 
-function apiRequest(params) {
-  return new Promise((resolve, reject) => {
-    const callback =
-      "cockroachCallback_" +
-      Date.now() + "_" +
-      Math.floor(Math.random() * 1000000);
+/* JSONP connection to Google Apps Script */
+function callGoogleScript(parameters) {
+  return new Promise(function(resolve, reject) {
+
+    const callbackName =
+      "ccCallback_" + Date.now() + "_" +
+      Math.floor(Math.random() * 100000);
 
     const script = document.createElement("script");
-    const query = new URLSearchParams({
-      ...params,
-      callback: callback
-    });
+    const query = new URLSearchParams(parameters);
+
+    query.set("callback", callbackName);
+    query.set("_", Date.now().toString());
 
     let completed = false;
 
-    const timeout = setTimeout(() => {
-      finish();
-      reject(new Error("Server response timed out. Please try again."));
-    }, 25000);
+    const cleanup = function() {
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
+      }
+      delete window[callbackName];
+    };
 
-    function finish() {
+    const timeout = setTimeout(function() {
+      if (completed) return;
+      completed = true;
+      cleanup();
+      reject(new Error(
+        "The server did not respond. Please check your internet connection and try again."
+      ));
+    }, 30000);
+
+    window[callbackName] = function(response) {
       if (completed) return;
       completed = true;
       clearTimeout(timeout);
-      delete window[callback];
-      script.remove();
-    }
-
-    window[callback] = function(data) {
-      finish();
-      resolve(data);
+      cleanup();
+      resolve(response);
     };
 
     script.onerror = function() {
-      finish();
-      reject(new Error("Could not connect to the registration server."));
+      if (completed) return;
+      completed = true;
+      clearTimeout(timeout);
+      cleanup();
+      reject(new Error(
+        "Could not connect to the registration server. Please try again."
+      ));
     };
 
     script.src = API_URL + "?" + query.toString();
@@ -340,105 +528,162 @@ function apiRequest(params) {
   });
 }
 
+/* Generate QR code */
+function generateQRCode(registrationId) {
+  qrBox.innerHTML = "";
+
+  new QRCode(qrBox, {
+    text: registrationId,
+    width: 190,
+    height: 190,
+    colorDark: "#101a20",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+
+/* Download QR code */
+function downloadQRCode() {
+  const canvas = qrBox.querySelector("canvas");
+  const image = qrBox.querySelector("img");
+
+  let imageURL = "";
+
+  if (canvas) {
+    imageURL = canvas.toDataURL("image/png");
+  } else if (image) {
+    imageURL = image.src;
+  }
+
+  if (!imageURL) {
+    alert("QR code is not ready yet. Please wait.");
+    return;
+  }
+
+  const link = document.createElement("a");
+  link.href = imageURL;
+  link.download = currentRegistrationId + ".png";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+/* Submit registration */
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
-  hideMessage();
 
-  const data = {
+  clearMessage();
+
+  if (!form.reportValidity()) {
+    return;
+  }
+
+  const participant = {
     fullName: document.getElementById("fullName").value.trim(),
     mobileNumber: document.getElementById("mobileNumber").value.trim(),
-    age: document.getElementById("age").value,
+    age: document.getElementById("age").value.trim(),
     gender: document.getElementById("gender").value,
     location: document.getElementById("location").value.trim()
   };
 
-  if (!/^\d{10}$/.test(data.mobileNumber)) {
-    showMessage("Please enter a valid 10-digit mobile number.", "error");
+  if (!/^[0-9]{10}$/.test(participant.mobileNumber)) {
+    showMessage(
+      "Please enter a valid 10-digit mobile number.",
+      "error"
+    );
     return;
   }
 
-  if (!data.fullName || !data.age || !data.gender || !data.location) {
-    showMessage("Please complete all registration fields.", "error");
+  if (
+    Number(participant.age) < 1 ||
+    Number(participant.age) > 120
+  ) {
+    showMessage(
+      "Please enter a valid age between 1 and 120.",
+      "error"
+    );
     return;
   }
 
   submitButton.disabled = true;
-  submitButton.textContent = "REGISTERING...";
+  submitButton.textContent = "PLEASE WAIT...";
+  resultBox.style.display = "none";
 
   try {
-    const response = await apiRequest({
+    const response = await callGoogleScript({
       action: "register",
-      data: JSON.stringify(data)
+      data: JSON.stringify(participant)
     });
 
-    if (!response || !response.success) {
+    if (!response || response.success !== true) {
       throw new Error(
-        response?.message || "Registration could not be completed."
+        response && response.message
+          ? response.message
+          : "Registration could not be completed."
+      );
+    }
+
+    currentRegistrationId = response.registrationId;
+
+    if (!currentRegistrationId) {
+      throw new Error(
+        "Registration was received, but the server did not return a Registration ID. Please contact a volunteer before submitting again."
       );
     }
 
     document.getElementById("registrationId").textContent =
-      response.registrationId;
+      currentRegistrationId;
 
-    document.getElementById("participantName").textContent =
-      response.fullName;
-
-    document.getElementById("qr").innerHTML = "";
-
-    new QRCode(document.getElementById("qr"), {
-      text: response.registrationId,
-      width: 200,
-      height: 200,
-      correctLevel: QRCode.CorrectLevel.H
-    });
-
-    result.style.display = "block";
     form.style.display = "none";
+    resultBox.style.display = "block";
+
+    generateQRCode(currentRegistrationId);
 
     showMessage(
-      "Welcome to Cockroach Club! Your registration is confirmed.",
+      "Your registration is complete. Please save your QR code.",
       "success"
     );
 
-    setTimeout(() => {
-      result.scrollIntoView({ behavior: "smooth" });
-    }, 200);
+    resultBox.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
 
   } catch (error) {
-    showMessage(error.message, "error");
+    showMessage(
+      error.message || "Something went wrong. Please try again.",
+      "error"
+    );
+
+  } finally {
     submitButton.disabled = false;
     submitButton.textContent = "SUBMIT REGISTRATION";
   }
 });
 
+/* Download QR */
 document.getElementById("downloadButton")
+  .addEventListener("click", downloadQRCode);
+
+/* Start a new registration */
+document.getElementById("newRegistrationButton")
   .addEventListener("click", function() {
 
-    const qr = document.querySelector("#qr canvas") ||
-               document.querySelector("#qr img");
+    form.reset();
+    form.style.display = "block";
+    resultBox.style.display = "none";
+    qrBox.innerHTML = "";
 
-    if (!qr) {
-      showMessage("QR code is not available.", "error");
-      return;
-    }
+    currentRegistrationId = "";
 
-    let dataURL;
+    clearMessage();
 
-    if (qr.tagName.toLowerCase() === "canvas") {
-      dataURL = qr.toDataURL("image/png");
-    } else {
-      dataURL = qr.src;
-    }
-
-    const link = document.createElement("a");
-    link.href = dataURL;
-    link.download =
-      document.getElementById("registrationId").textContent + ".png";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   });
+
 </script>
 
 </body>
