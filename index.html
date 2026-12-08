@@ -296,13 +296,136 @@ async function startScanner() {
 // 5. SEND ATTENDANCE REQUEST
 // ==========================================
 
+
 function onScanSuccess(decodedText) {
 
-  const registrationID = decodedText.trim();
+  const registrationID = String(decodedText).trim();
 
   if (processing || registrationID === lastScanned) {
     return;
   }
+
+  if (!/^CC-CST\d{6}$/.test(registrationID)) {
+    showMessage(
+      "Invalid QR code: " + registrationID,
+      "error"
+    );
+    return;
+  }
+
+  const pin = document.getElementById("pin").value.trim();
+
+  if (!pin) {
+    showMessage("Volunteer PIN is missing.", "error");
+    return;
+  }
+
+  processing = true;
+  lastScanned = registrationID;
+
+  showMessage(
+    "VERIFYING PARTICIPANT\n\nID: " + registrationID,
+    "waiting"
+  );
+
+  const callbackName = "ccTest_" + Date.now();
+
+  const params = new URLSearchParams({
+    action: "scan",
+    id: registrationID,
+    pin: pin,
+    callback: callbackName
+  });
+
+  const script = document.createElement("script");
+  script.async = true;
+
+  let finished = false;
+
+  function finish(data) {
+
+    if (finished) return;
+    finished = true;
+
+    clearTimeout(requestTimer);
+
+    delete window[callbackName];
+
+    if (script.parentNode) {
+      script.parentNode.removeChild(script);
+    }
+
+    processing = false;
+
+    if (data && data.success === true) {
+
+      showMessage(
+        "✓ ATTENDANCE SUCCESSFUL!\n\n" +
+        "Participant: " + (data.name || "Registered participant") +
+        "\nRegistration ID: " + (data.id || registrationID) +
+        "\nStatus: PRESENT",
+        "success"
+      );
+
+    } else {
+
+      showMessage(
+        "✕ ATTENDANCE NOT MARKED\n\n" +
+        (data && data.message
+          ? data.message
+          : "Invalid server response."),
+        "error"
+      );
+
+    }
+
+    setTimeout(() => {
+      lastScanned = "";
+    }, 4000);
+
+  }
+
+  window[callbackName] = finish;
+
+  const requestTimer = setTimeout(() => {
+
+    finish({
+      success: false,
+      message: "Server response timed out."
+    });
+
+  }, 30000);
+
+  script.onerror = function() {
+
+    console.error(
+      "Attendance request failed:",
+      registrationID,
+      script.src
+    );
+
+    finish({
+      success: false,
+      message: "Google attendance request failed to load."
+    });
+
+  };
+
+  script.onload = function() {
+
+    console.log(
+      "Google attendance script loaded for:",
+      registrationID
+    );
+
+  };
+
+  script.src = SCRIPT_URL + "?" + params.toString();
+
+  document.head.appendChild(script);
+
+}
+
 
   if (!/^CC-CST\d{6}$/.test(registrationID)) {
 
