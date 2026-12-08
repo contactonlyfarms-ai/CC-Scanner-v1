@@ -3,276 +3,498 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cockroach Club | Registration</title>
 
-<title>Cockroach Club | Attendance Scanner</title>
-
-<script src="https://unpkg.com/html5-qrcode@2.3.8"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
 
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  --gold: #e8bd62;
+  --dark: #101010;
+  --panel: rgba(12,12,12,.91);
 }
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  padding: 22px 15px;
   min-height: 100vh;
-  background: #090909;
-  color: #ffffff;
+  color: white;
   font-family: Arial, sans-serif;
-  text-align: center;
+  background:
+    linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.88)),
+    url("https://drive.google.com/uc?export=view&id=1gphScywGqWhp7_wjNxJ_f13eb83Org_v")
+    center/cover fixed no-repeat;
 }
 
-.container {
-  width: 100%;
-  max-width: 500px;
-  margin: 20px auto;
-  padding: 25px 20px;
-  background: #171717;
-  border: 1px solid #D4AF37;
-  border-radius: 18px;
-  box-shadow: 0 0 25px rgba(212,175,55,0.12);
+header {
+  text-align: center;
+  padding: 22px 12px 10px;
 }
 
 .logo {
-  width: 85px;
-  height: 85px;
-  margin: 5px auto 12px;
-  border: 2px solid #D4AF37;
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
   border-radius: 50%;
+  background: white;
+  padding: 5px;
+}
+
+h1 {
+  color: var(--gold);
+  margin: 12px 0 4px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #ddd;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.container {
+  width: min(94%, 520px);
+  margin: 15px auto 40px;
+  background: var(--panel);
+  border: 1px solid rgba(232,189,98,.55);
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: 0 10px 35px #000;
+}
+
+.tabs {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #D4AF37;
-  font-size: 28px;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.tabs button {
+  flex: 1;
+  background: #292929;
+  color: white;
+  border: 1px solid #555;
+  padding: 12px 5px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background: var(--gold);
+  color: #111;
   font-weight: bold;
 }
 
 h2 {
-  color: #D4AF37;
-  margin: 10px 0;
-  letter-spacing: 2px;
-}
-
-h3 {
-  font-size: 17px;
-  margin: 15px 0;
-}
-
-.subtitle {
-  color: #aaa;
-  font-size: 13px;
-  margin-bottom: 25px;
-}
-
-input {
-  width: 100%;
-  padding: 16px;
-  margin: 10px 0;
-  border: 1px solid #D4AF37;
-  border-radius: 9px;
-  background: #222;
-  color: white;
-  font-size: 18px;
+  color: var(--gold);
   text-align: center;
-  letter-spacing: 3px;
+  font-size: 21px;
+}
+
+label {
+  display: block;
+  margin: 13px 0 6px;
+  font-size: 13px;
+  color: #eee;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 7px;
+  border: 1px solid #666;
+  background: #202020;
+  color: white;
+  font-size: 15px;
   outline: none;
 }
 
-button {
+input:focus, select:focus {
+  border-color: var(--gold);
+}
+
+.main-btn {
   width: 100%;
-  padding: 16px;
-  margin-top: 13px;
-  background: #D4AF37;
-  color: #111;
+  margin-top: 20px;
+  padding: 14px;
   border: none;
-  border-radius: 9px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: #111;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
 }
 
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.main-btn:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.status {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 7px;
+  display: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.success { display: block; background: #17452a; }
+.error { display: block; background: #652323; }
+.info { display: block; background: #263d54; }
+
+#result, #scannerSection { display: none; }
+
+#qrcode {
+  display: flex;
+  justify-content: center;
+  background: white;
+  padding: 15px;
+  margin: 15px auto;
+  width: fit-content;
+  border-radius: 8px;
+}
+
+#qrcode img, #qrcode canvas {
+  max-width: 100%;
+}
+
+.participant {
+  background: #202020;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 
 #reader {
   width: 100%;
-  margin-top: 22px;
+  margin-top: 15px;
   overflow: hidden;
-  border-radius: 12px;
-}
-
-#result {
-  margin-top: 20px;
-  padding: 17px;
-  border-radius: 9px;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-  font-size: 15px;
-  line-height: 1.6;
-}
-
-.success {
-  background: #153d22;
-  color: #8cff9b;
-  border: 1px solid #399b51;
-}
-
-.error {
-  background: #481919;
-  color: #ffaaaa;
-  border: 1px solid #a33a3a;
-}
-
-.waiting {
-  background: #303030;
-  color: #FFD700;
-  border: 1px solid #806b27;
+  border-radius: 8px;
 }
 
 .small {
-  color: #999;
+  color: #bbb;
+  text-align: center;
   font-size: 12px;
-  line-height: 1.6;
-  margin-top: 22px;
+  margin-top: 18px;
 }
 
-.footer {
-  margin-top: 25px;
-  color: #777;
-  font-size: 11px;
+@media(max-width:420px) {
+  .container { padding: 16px; }
+  .logo { width: 95px; height: 95px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+  <img class="logo"
+       src="https://drive.google.com/uc?export=view&id=1mUdhWm6v8BW5h6MWbixnaqNC23X86xXl"
+       alt="Cockroach Club Logo"
+       onerror="this.style.display='none'">
 
-  <div class="logo">CC</div>
+  <h1>COCKROACH CLUB</h1>
+  <div class="subtitle">REGISTRATION & ATTENDANCE</div>
+</header>
 
-  <h2>COCKROACH CLUB</h2>
+<main class="container">
 
-  <h3>VOLUNTEER ATTENDANCE SCANNER</h3>
-
-  <p class="subtitle">
-    Authorized volunteers only
-  </p>
-
-  <input
-    type="password"
-    id="pin"
-    placeholder="ENTER VOLUNTEER PIN"
-    autocomplete="off"
-    inputmode="numeric"
-  >
-
-  <button id="startButton" onclick="startScanner()">
-    START QR SCANNER
-  </button>
-
-  <div id="reader"></div>
-
-  <button onclick="testServerConnection()">
-    TEST SERVER CONNECTION
-  </button>
-
-  <div id="result" class="waiting">
-    Scanner not started.
+  <div class="tabs">
+    <button id="registrationTab" class="active"
+      onclick="showTab('registration')">REGISTRATION</button>
+    <button id="scannerTab"
+      onclick="showTab('scanner')">QR ATTENDANCE</button>
   </div>
 
-  <button id="stopButton" onclick="stopScanner()">
-    STOP SCANNER
-  </button>
+  <!-- REGISTRATION -->
+  <section id="registrationSection">
+    <h2>PARTICIPANT REGISTRATION</h2>
+
+    <form id="registrationForm">
+
+      <label>Full Name *</label>
+      <input id="fullName" type="text" required
+        placeholder="Enter your full name">
+
+      <label>Mobile Number *</label>
+      <input id="mobileNumber" type="tel" inputmode="numeric"
+        maxlength="10" pattern="[0-9]{10}" required
+        placeholder="10-digit mobile number">
+
+      <label>Age *</label>
+      <input id="age" type="number" min="1" max="120"
+        required placeholder="Enter age">
+
+      <label>Gender *</label>
+      <select id="gender" required>
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+        <option>Prefer not to say</option>
+      </select>
+
+      <label>Location *</label>
+      <input id="location" type="text" required
+        placeholder="City / Area">
+
+      <button class="main-btn" id="registerButton" type="submit">
+        REGISTER NOW
+      </button>
+    </form>
+
+    <div id="registrationStatus" class="status"></div>
+
+    <div id="result">
+      <h2>REGISTRATION SUCCESSFUL</h2>
+      <div class="participant" id="participantDetails"></div>
+      <div id="qrcode"></div>
+      <p class="small">
+        Save your Registration ID and QR code.
+        Show this QR code at the attendance desk.
+      </p>
+      <button class="main-btn" onclick="window.print()">
+        PRINT REGISTRATION
+      </button>
+    </div>
+  </section>
+
+  <!-- ATTENDANCE SCANNER -->
+  <section id="scannerSection">
+    <h2>VOLUNTEER ATTENDANCE</h2>
+
+    <label>Volunteer PIN</label>
+    <input id="volunteerPin" type="password"
+      inputmode="numeric" placeholder="Enter your private PIN">
+
+    <button class="main-btn" id="startScannerButton"
+      onclick="startScanner()">START QR SCANNER</button>
+
+    <div id="reader"></div>
+
+    <div id="scanStatus" class="status"></div>
+    <div id="participantCard" class="participant"
+      style="display:none"></div>
+
+    <button id="attendanceButton" class="main-btn"
+      style="display:none" onclick="confirmAttendance()">
+      MARK ATTENDANCE
+    </button>
+  </section>
 
   <p class="small">
-    Scan the participant's official Cockroach Club
-    registration QR code at the event entrance.
-  </p>
-
-  <div class="footer">
     COCKROACH CLUB © 2026
-    <br>
-    OFFICIAL ATTENDANCE SYSTEM
-  </div>
-
-</div>
+  </p>
+</main>
 
 <script>
+/********************************************************
+ * COCKROACH CLUB FRONTEND CONFIGURATION
+ ********************************************************/
 
-// ==========================================
-// 1. GOOGLE APPS SCRIPT CONNECTION
-// ==========================================
-
-const SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbzC4_qTHJKGZQZOEmeviabHfNHwQVT2S8N9mQNKRneuRAN1icrQYrGMhKMWYNQjWjtw/exec";
-
-
-// ==========================================
-// 2. SCANNER VARIABLES
-// ==========================================
+const API_URL =
+"https://script.google.com/macros/s/AKfycbzC3mcNojnMsoPFJRgU5f25TIiXdwnNUQAxmZkco7KSPOU74AQ7YnzjCyBWbWqdNOPH3A/exec";
 
 let scanner = null;
-let processing = false;
-let lastScanned = "";
+let scannedId = "";
+let currentParticipant = null;
+let scannerRunning = false;
 
+/********************************************************
+ * JSONP API CONNECTION
+ ********************************************************/
 
-// ==========================================
-// 3. DISPLAY MESSAGES
-// ==========================================
+function callAPI(action, params = {}) {
+  return new Promise((resolve, reject) => {
+    const callbackName =
+      "ccCallback_" + Date.now() + "_" +
+      Math.floor(Math.random() * 100000);
 
-function showMessage(message, type) {
-  const result = document.getElementById("result");
-  result.className = type;
-  result.innerText = message;
+    const script = document.createElement("script");
+
+    const query = new URLSearchParams({
+      action: action,
+      callback: callbackName,
+      ...params
+    });
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error(
+        "Server did not respond. Check deployment and internet connection."
+      ));
+    }, 20000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+      delete window[callbackName];
+      script.remove();
+    }
+
+    window[callbackName] = function(data) {
+      cleanup();
+      resolve(data);
+    };
+
+    script.onerror = function() {
+      cleanup();
+      reject(new Error(
+        "Unable to connect to Google Apps Script server."
+      ));
+    };
+
+    script.src = API_URL + "?" + query.toString();
+    document.body.appendChild(script);
+  });
 }
 
+/********************************************************
+ * TAB SWITCHING
+ ********************************************************/
 
-// ==========================================
-// 4. START QR SCANNER
-// ==========================================
+function showTab(tab) {
+  document.getElementById("registrationSection").style.display =
+    tab === "registration" ? "block" : "none";
+
+  document.getElementById("scannerSection").style.display =
+    tab === "scanner" ? "block" : "none";
+
+  document.getElementById("registrationTab")
+    .classList.toggle("active", tab === "registration");
+
+  document.getElementById("scannerTab")
+    .classList.toggle("active", tab === "scanner");
+
+  if (tab === "registration" && scannerRunning) {
+    stopScanner();
+  }
+}
+
+/********************************************************
+ * STATUS MESSAGE
+ ********************************************************/
+
+function showStatus(id, message, type) {
+  const element = document.getElementById(id);
+  element.textContent = message;
+  element.className = "status " + type;
+}
+
+/********************************************************
+ * REGISTRATION
+ ********************************************************/
+
+document.getElementById("registrationForm")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const button = document.getElementById("registerButton");
+  const statusId = "registrationStatus";
+
+  const data = {
+    fullName: document.getElementById("fullName").value.trim(),
+    mobileNumber: document.getElementById("mobileNumber").value.trim(),
+    age: document.getElementById("age").value,
+    gender: document.getElementById("gender").value,
+    location: document.getElementById("location").value.trim()
+  };
+
+  button.disabled = true;
+  button.textContent = "REGISTERING...";
+
+  document.getElementById("result").style.display = "none";
+
+  showStatus(statusId, "Submitting registration...", "info");
+
+  try {
+    const response = await callAPI("register", {
+      data: JSON.stringify(data)
+    });
+
+    if (!response.success) {
+      throw new Error(response.message || "Registration failed.");
+    }
+
+    document.getElementById("participantDetails").innerHTML = `
+      <strong>Registration ID:</strong>
+      ${escapeHTML(response.registrationId)}<br>
+      <strong>Name:</strong>
+      ${escapeHTML(response.fullName)}
+    `;
+
+    document.getElementById("qrcode").innerHTML = "";
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: response.registrationId,
+      width: 210,
+      height: 210,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    document.getElementById("result").style.display = "block";
+
+    showStatus(
+      statusId,
+      "Registration completed successfully!",
+      "success"
+    );
+
+    document.getElementById("registrationForm").reset();
+
+  } catch(error) {
+    showStatus(statusId, error.message, "error");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "REGISTER NOW";
+  }
+});
+
+/********************************************************
+ * SAFE HTML TEXT
+ ********************************************************/
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
+
+/********************************************************
+ * QR SCANNER
+ ********************************************************/
 
 async function startScanner() {
 
-  showMessage(
-    "START BUTTON CLICKED — CHECKING CAMERA...",
-    "waiting"
-  );
-
-  const pin = document.getElementById("pin").value.trim();
-  const startButton = document.getElementById("startButton");
+  const pin = document.getElementById("volunteerPin").value;
 
   if (!pin) {
-    showMessage("Please enter volunteer PIN.", "error");
+    showStatus("scanStatus", "Enter volunteer PIN first.", "error");
     return;
   }
 
-  if (scanner) {
-    showMessage("Scanner is already running.", "waiting");
+  if (!window.Html5Qrcode) {
+    showStatus("scanStatus", "QR scanner library failed to load.", "error");
     return;
   }
-
-  if (typeof Html5Qrcode === "undefined") {
-    showMessage(
-      "QR library not loaded. Check your internet connection.",
-      "error"
-    );
-    return;
-  }
-
-  startButton.disabled = true;
-
-  showMessage(
-    "STARTING CAMERA...\n\nPlease allow camera permission.",
-    "waiting"
-  );
-
-  const newScanner = new Html5Qrcode("reader");
 
   try {
+    document.getElementById("startScannerButton").disabled = true;
+
+    scanner = new Html5Qrcode("reader");
 
     const cameras = await Html5Qrcode.getCameras();
 
@@ -280,317 +502,230 @@ async function startScanner() {
       throw new Error("No camera found on this device.");
     }
 
-    const backCamera = cameras.find(camera =>
-      /back|rear|environment/i.test(camera.label)
-    );
+    const camera = cameras.find(c =>
+      /back|rear|environment/i.test(c.label)
+    ) || cameras[0];
 
-    const cameraId = backCamera
-      ? backCamera.id
-      : cameras[cameras.length - 1].id;
-
-    scanner = newScanner;
-
-    await newScanner.start(
-      cameraId,
+    await scanner.start(
+      camera.id,
       {
         fps: 10,
-        qrbox: {
-          width: 250,
-          height: 250
-        },
-        aspectRatio: 1
+        qrbox: { width: 230, height: 230 }
       },
       onScanSuccess,
-      function() {
-        // Ignore unsuccessful frame detections.
-      }
+      function() {}
     );
 
-    showMessage(
-      "CAMERA ACTIVE\n\nScan participant QR code.",
+    scannerRunning = true;
+
+    showStatus(
+      "scanStatus",
+      "Scanner started. Point camera at participant QR code.",
       "success"
     );
 
-  } catch (error) {
+  } catch(error) {
+    scannerRunning = false;
 
-    console.error("Camera startup error:", error);
-
-    scanner = null;
-    startButton.disabled = false;
-
-    showMessage(
-      "CAMERA START FAILED\n\n" +
-      (error.message || String(error)) +
-      "\n\nCheck Chrome camera permission.",
+    showStatus(
+      "scanStatus",
+      "Camera error: " + error.message +
+      ". Allow camera permission and use HTTPS.",
       "error"
     );
 
-    try {
-      await newScanner.clear();
-    } catch (clearError) {
-      console.warn("Scanner cleanup:", clearError);
-    }
+  } finally {
+    document.getElementById("startScannerButton").disabled = false;
   }
 }
 
+/********************************************************
+ * QR SCAN RESULT
+ ********************************************************/
 
-// ==========================================
-// 5. PROCESS SCANNED QR CODE
-// ==========================================
+async function onScanSuccess(decodedText) {
 
-function onScanSuccess(decodedText) {
+  if (scannedId) return;
 
-  const registrationID = String(decodedText).trim();
+  const id = String(decodedText).trim().toUpperCase();
 
-  if (processing || registrationID === lastScanned) {
+  if (!/^CC-CST\d{6}$/.test(id)) {
+    showStatus("scanStatus", "Invalid Cockroach Club QR code.", "error");
     return;
   }
 
-  if (!/^CC-CST\d{6}$/.test(registrationID)) {
-    showMessage(
-      "Invalid Cockroach Club QR code:\n" + registrationID,
-      "error"
-    );
-    return;
-  }
+  scannedId = id;
 
-  const pin = document.getElementById("pin").value.trim();
+  await stopScanner();
 
-  if (!pin) {
-    showMessage("Volunteer PIN missing.", "error");
-    return;
-  }
-
-  processing = true;
-  lastScanned = registrationID;
-
-  showMessage(
-    "VERIFYING PARTICIPANT\n\nID: " + registrationID,
-    "waiting"
-  );
-
-  const callbackName = "ccCallback_" + Date.now();
-  const script = document.createElement("script");
-
-  script.async = true;
-
-  let finished = false;
-  let requestTimer = null;
-
-  function cleanup() {
-
-    if (requestTimer) {
-      clearTimeout(requestTimer);
-      requestTimer = null;
-    }
-
-    delete window[callbackName];
-
-    if (script.parentNode) {
-      script.parentNode.removeChild(script);
-    }
-  }
-
-  function finish(data) {
-
-    if (finished) return;
-
-    finished = true;
-    cleanup();
-
-    processing = false;
-
-    if (data && data.success === true) {
-
-      showMessage(
-        "ATTENDANCE SUCCESSFUL!\n\n" +
-        "Participant: " +
-        (data.name || "Registered participant") +
-        "\nRegistration ID: " +
-        (data.id || registrationID) +
-        "\nStatus: PRESENT",
-        "success"
-      );
-
-    } else {
-
-      showMessage(
-        "ATTENDANCE NOT MARKED\n\n" +
-        (data && data.message
-          ? data.message
-          : "Invalid server response."),
-        "error"
-      );
-    }
-
-    setTimeout(function() {
-      lastScanned = "";
-    }, 4000);
-  }
-
-  window[callbackName] = finish;
-
-  requestTimer = setTimeout(function() {
-
-    finish({
-      success: false,
-      message: "Attendance server timed out. Please try again."
-    });
-
-  }, 30000);
-
-  script.onerror = function() {
-
-    finish({
-      success: false,
-      message: "Google attendance server failed to load."
-    });
-
-  };
-
-  const params = new URLSearchParams({
-    action: "scan",
-    id: registrationID,
-    pin: pin,
-    callback: callbackName
-  });
-
-  script.src = SCRIPT_URL + "?" + params.toString();
-
-  document.head.appendChild(script);
-}
-
-
-// ==========================================
-// 6. STOP QR SCANNER
-// ==========================================
-
-async function stopScanner() {
-
-  if (!scanner) {
-    showMessage("Scanner is not running.", "waiting");
-    return;
-  }
-
-  const currentScanner = scanner;
-  scanner = null;
+  showStatus("scanStatus", "Verifying participant...", "info");
 
   try {
+    const response = await callAPI("verify", { id: id });
 
-    await currentScanner.stop();
-    await currentScanner.clear();
-
-    document.getElementById("startButton").disabled = false;
-
-    processing = false;
-    lastScanned = "";
-
-    showMessage("SCANNER STOPPED.", "waiting");
-
-  } catch (error) {
-
-    document.getElementById("startButton").disabled = false;
-
-    showMessage(
-      "Unable to stop camera:\n" + error,
-      "error"
-    );
-  }
-}
-
-
-// ==========================================
-// 7. TEST GOOGLE APPS SCRIPT CONNECTION
-// ==========================================
-
-function testServerConnection() {
-
-  const pin = document.getElementById("pin").value.trim();
-
-  if (!pin) {
-    showMessage("Enter volunteer PIN first.", "error");
-    return;
-  }
-
-  showMessage(
-    "Testing GitHub-to-Google connection...",
-    "waiting"
-  );
-
-  const callbackName = "ccTest_" + Date.now();
-  const script = document.createElement("script");
-
-  const params = new URLSearchParams({
-    action: "scan",
-    id: "CC-CST999999",
-    pin: pin,
-    callback: callbackName
-  });
-
-  let finished = false;
-
-  const timer = setTimeout(function() {
-
-    finish({
-      success: false,
-      message: "Google server response timed out."
-    });
-
-  }, 20000);
-
-  function finish(data) {
-
-    if (finished) return;
-
-    finished = true;
-    clearTimeout(timer);
-
-    delete window[callbackName];
-
-    if (script.parentNode) {
-      script.parentNode.removeChild(script);
+    if (!response.success) {
+      throw new Error(response.message || "Participant not found.");
     }
 
-    if (
-      data &&
-      data.message === "Participant registration not found."
-    ) {
+    currentParticipant = response;
 
-      showMessage(
-        "GITHUB CONNECTION SUCCESSFUL!\n\n" +
-        "Google Apps Script is responding correctly.",
+    document.getElementById("participantCard").innerHTML = `
+      <strong>Registration ID:</strong>
+      ${escapeHTML(response.registrationId)}<br>
+      <strong>Name:</strong> ${escapeHTML(response.fullName)}<br>
+      <strong>Mobile:</strong> ${escapeHTML(response.mobileNumber)}<br>
+      <strong>Age:</strong> ${escapeHTML(response.age)}<br>
+      <strong>Gender:</strong> ${escapeHTML(response.gender)}<br>
+      <strong>Location:</strong> ${escapeHTML(response.location)}<br>
+      <strong>Attendance:</strong> ${escapeHTML(response.attendanceStatus)}
+    `;
+
+    document.getElementById("participantCard").style.display = "block";
+
+    if (String(response.attendanceStatus).toUpperCase() === "PRESENT") {
+      showStatus(
+        "scanStatus",
+        "Attendance already marked for this participant.",
+        "error"
+      );
+    } else {
+      showStatus(
+        "scanStatus",
+        "Participant verified. Confirm attendance below.",
         "success"
       );
 
-    } else {
-
-      showMessage(
-        "SERVER RESPONSE:\n" +
-        (data && data.message
-          ? data.message
-          : JSON.stringify(data)),
-        "error"
-      );
+      document.getElementById("attendanceButton").style.display = "block";
     }
+
+  } catch(error) {
+    showStatus("scanStatus", error.message, "error");
+    scannedId = "";
   }
-
-  window[callbackName] = finish;
-
-  script.onerror = function() {
-
-    finish({
-      success: false,
-      message: "Google server script failed to load."
-    });
-
-  };
-
-  script.src = SCRIPT_URL + "?" + params.toString();
-
-  document.head.appendChild(script);
 }
 
-</script>
+/********************************************************
+ * MARK ATTENDANCE
+ ********************************************************/
 
+async function confirmAttendance() {
+
+  if (!currentParticipant || !scannedId) return;
+
+  const pin = document.getElementById("volunteerPin").value;
+  const button = document.getElementById("attendanceButton");
+
+  if (!pin) {
+    showStatus("scanStatus", "Enter volunteer PIN.", "error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "MARKING...";
+
+  try {
+    const response = await callAPI("attendance", {
+      id: scannedId,
+      pin: pin
+    });
+
+    if (!response.success) {
+      throw new Error(response.message);
+    }
+
+    showStatus(
+      "scanStatus",
+      "ATTENDANCE MARKED SUCCESSFULLY — " +
+      response.registrationId,
+      "success"
+    );
+
+    document.getElementById("attendanceButton").style.display = "none";
+
+    document.getElementById("participantCard").innerHTML +=
+      "<br><strong>Attendance:</strong> PRESENT";
+
+  } catch(error) {
+    showStatus("scanStatus", error.message, "error");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "MARK ATTENDANCE";
+  }
+}
+
+/********************************************************
+ * STOP CAMERA
+ ********************************************************/
+
+async function stopScanner() {
+  if (!scanner || !scannerRunning) return;
+
+  try {
+    await scanner.stop();
+    scanner.clear();
+  } catch(error) {
+    console.log("Scanner stop:", error);
+  }
+
+  scannerRunning = false;
+  scanner = null;
+}
+
+/********************************************************
+ * RESET SCANNER FOR NEXT PARTICIPANT
+ ********************************************************/
+
+function resetScanner() {
+  scannedId = "";
+  currentParticipant = null;
+
+  document.getElementById("participantCard").style.display = "none";
+  document.getElementById("attendanceButton").style.display = "none";
+
+  showStatus("scanStatus", "Ready for next participant.", "info");
+}
+
+/********************************************************
+ * SERVER DIAGNOSTIC
+ ********************************************************/
+
+async function testServer() {
+  try {
+    const response = await callAPI("test");
+
+    if (response.success) {
+      alert("GOOGLE SERVER CONNECTION SUCCESSFUL");
+    } else {
+      alert("SERVER ERROR: " + response.message);
+    }
+
+  } catch(error) {
+    alert("SERVER CONNECTION FAILED: " + error.message);
+  }
+}
+
+/********************************************************
+ * ADD RESET CONTROL TO SCANNER
+ ********************************************************/
+
+const resetButton = document.createElement("button");
+resetButton.className = "main-btn";
+resetButton.textContent = "SCAN NEXT PARTICIPANT";
+resetButton.style.display = "none";
+resetButton.onclick = resetScanner;
+
+document.getElementById("scannerSection").appendChild(resetButton);
+
+document.getElementById("attendanceButton")
+.addEventListener("click", function() {
+  setTimeout(() => {
+    if (document.getElementById("attendanceButton").style.display === "none") {
+      resetButton.style.display = "block";
+    }
+  }, 300);
+});
+
+</script>
 </body>
 </html>
