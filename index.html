@@ -13,7 +13,7 @@
 * {
   box-sizing: border-box;
 }
-  
+
 body {
   margin: 0;
   padding: 22px 15px;
@@ -145,7 +145,6 @@ button:disabled {
   color: #777;
   font-size: 11px;
 }
-
 </style>
 </head>
 
@@ -171,17 +170,16 @@ button:disabled {
     inputmode="numeric"
   >
 
-  <button id="startButton"
-onclick="alert('Scanner function: ' + typeof startScanner)">
-  TEST SCANNER FUNCTION
-</button>
+  <button id="startButton" onclick="startScanner()">
+    START QR SCANNER
+  </button>
 
   <div id="reader"></div>
-  
-<button onclick="testServerConnection()">
-  TEST SERVER CONNECTION
-</button>
-  
+
+  <button onclick="testServerConnection()">
+    TEST SERVER CONNECTION
+  </button>
+
   <div id="result" class="waiting">
     Scanner not started.
   </div>
@@ -214,13 +212,12 @@ const SCRIPT_URL =
 
 
 // ==========================================
-// 2. SCANNER SETTINGS
+// 2. SCANNER VARIABLES
 // ==========================================
 
 let scanner = null;
 let processing = false;
 let lastScanned = "";
-let requestTimer = null;
 
 
 // ==========================================
@@ -228,12 +225,9 @@ let requestTimer = null;
 // ==========================================
 
 function showMessage(message, type) {
-
   const result = document.getElementById("result");
-
   result.className = type;
   result.innerText = message;
-
 }
 
 
@@ -241,11 +235,15 @@ function showMessage(message, type) {
 // 4. START QR SCANNER
 // ==========================================
 
-
 async function startScanner() {
-  showMessage("START BUTTON CLICKED — CHECKING CAMERA...", "waiting");
+
+  showMessage(
+    "START BUTTON CLICKED — CHECKING CAMERA...",
+    "waiting"
+  );
 
   const pin = document.getElementById("pin").value.trim();
+  const startButton = document.getElementById("startButton");
 
   if (!pin) {
     showMessage("Please enter volunteer PIN.", "error");
@@ -265,13 +263,12 @@ async function startScanner() {
     return;
   }
 
+  startButton.disabled = true;
+
   showMessage(
     "STARTING CAMERA...\n\nPlease allow camera permission.",
     "waiting"
   );
-
-  const startButton = document.getElementById("startButton");
-  startButton.disabled = true;
 
   const newScanner = new Html5Qrcode("reader");
 
@@ -283,10 +280,9 @@ async function startScanner() {
       throw new Error("No camera found on this device.");
     }
 
-    const backCamera =
-      cameras.find(camera =>
-        /back|rear|environment/i.test(camera.label)
-      );
+    const backCamera = cameras.find(camera =>
+      /back|rear|environment/i.test(camera.label)
+    );
 
     const cameraId = backCamera
       ? backCamera.id
@@ -311,7 +307,7 @@ async function startScanner() {
     );
 
     showMessage(
-      "✓ CAMERA ACTIVE\n\nScan participant QR code.",
+      "CAMERA ACTIVE\n\nScan participant QR code.",
       "success"
     );
 
@@ -320,31 +316,27 @@ async function startScanner() {
     console.error("Camera startup error:", error);
 
     scanner = null;
-
     startButton.disabled = false;
 
     showMessage(
       "CAMERA START FAILED\n\n" +
       (error.message || String(error)) +
-      "\n\nCheck camera permissions in Chrome.",
+      "\n\nCheck Chrome camera permission.",
       "error"
     );
 
     try {
       await newScanner.clear();
     } catch (clearError) {
-      console.warn(clearError);
+      console.warn("Scanner cleanup:", clearError);
     }
-
   }
-
 }
 
 
 // ==========================================
-// 5. SEND ATTENDANCE REQUEST
+// 5. PROCESS SCANNED QR CODE
 // ==========================================
-
 
 function onScanSuccess(decodedText) {
 
@@ -356,7 +348,7 @@ function onScanSuccess(decodedText) {
 
   if (!/^CC-CST\d{6}$/.test(registrationID)) {
     showMessage(
-      "Invalid QR code: " + registrationID,
+      "Invalid Cockroach Club QR code:\n" + registrationID,
       "error"
     );
     return;
@@ -365,7 +357,7 @@ function onScanSuccess(decodedText) {
   const pin = document.getElementById("pin").value.trim();
 
   if (!pin) {
-    showMessage("Volunteer PIN is missing.", "error");
+    showMessage("Volunteer PIN missing.", "error");
     return;
   }
 
@@ -377,149 +369,13 @@ function onScanSuccess(decodedText) {
     "waiting"
   );
 
-  const callbackName = "ccTest_" + Date.now();
-
-  const params = new URLSearchParams({
-    action: "scan",
-    id: registrationID,
-    pin: pin,
-    callback: callbackName
-  });
-
-  const script = document.createElement("script");
-  script.async = true;
-
-  let finished = false;
-
-  function finish(data) {
-
-    if (finished) return;
-    finished = true;
-
-    clearTimeout(requestTimer);
-
-    delete window[callbackName];
-
-    if (script.parentNode) {
-      script.parentNode.removeChild(script);
-    }
-
-    processing = false;
-
-    if (data && data.success === true) {
-
-      showMessage(
-        "✓ ATTENDANCE SUCCESSFUL!\n\n" +
-        "Participant: " + (data.name || "Registered participant") +
-        "\nRegistration ID: " + (data.id || registrationID) +
-        "\nStatus: PRESENT",
-        "success"
-      );
-
-    } else {
-
-      showMessage(
-        "✕ ATTENDANCE NOT MARKED\n\n" +
-        (data && data.message
-          ? data.message
-          : "Invalid server response."),
-        "error"
-      );
-
-    }
-
-    setTimeout(() => {
-      lastScanned = "";
-    }, 4000);
-
-  }
-
-  window[callbackName] = finish;
-
-  const requestTimer = setTimeout(() => {
-
-    finish({
-      success: false,
-      message: "Server response timed out."
-    });
-
-  }, 30000);
-
-  script.onerror = function() {
-
-    console.error(
-      "Attendance request failed:",
-      registrationID,
-      script.src
-    );
-
-    finish({
-      success: false,
-      message: "Google attendance request failed to load."
-    });
-
-  };
-
-  script.onload = function() {
-
-    console.log(
-      "Google attendance script loaded for:",
-      registrationID
-    );
-
-  };
-
-  script.src = SCRIPT_URL + "?" + params.toString();
-
-  document.head.appendChild(script);
-
-}
-
-
-  if (!/^CC-CST\d{6}$/.test(registrationID)) {
-
-    showMessage(
-      "Invalid Cockroach Club QR code.",
-      "error"
-    );
-
-    return;
-  }
-
-  const pin = document.getElementById("pin").value.trim();
-
-  if (!pin) {
-
-    showMessage("Volunteer PIN missing.", "error");
-    return;
-
-  }
-
-  processing = true;
-  lastScanned = registrationID;
-
-  showMessage(
-    "CONNECTING TO ATTENDANCE SERVER...\n\nPlease wait.",
-    "waiting"
-  );
-
-  const callbackName =
-    "ccCallback_" + Date.now() + "_" +
-    Math.floor(Math.random() * 100000);
-
-  const params = new URLSearchParams();
-
-  params.append("action", "scan");
-  params.append("id", registrationID);
-  params.append("pin", pin);
-  params.append("callback", callbackName);
-  params.append("_", Date.now().toString());
-
+  const callbackName = "ccCallback_" + Date.now();
   const script = document.createElement("script");
 
   script.async = true;
 
   let finished = false;
+  let requestTimer = null;
 
   function cleanup() {
 
@@ -533,7 +389,6 @@ function onScanSuccess(decodedText) {
     if (script.parentNode) {
       script.parentNode.removeChild(script);
     }
-
   }
 
   function finish(data) {
@@ -541,7 +396,6 @@ function onScanSuccess(decodedText) {
     if (finished) return;
 
     finished = true;
-
     cleanup();
 
     processing = false;
@@ -549,72 +403,61 @@ function onScanSuccess(decodedText) {
     if (data && data.success === true) {
 
       showMessage(
-        "✓ ATTENDANCE SUCCESSFUL!\n\n" +
-        "Participant: " + (data.name || "Registered participant") +
-        "\nRegistration ID: " + (data.id || registrationID) +
+        "ATTENDANCE SUCCESSFUL!\n\n" +
+        "Participant: " +
+        (data.name || "Registered participant") +
+        "\nRegistration ID: " +
+        (data.id || registrationID) +
         "\nStatus: PRESENT",
         "success"
       );
 
-      // Keep the same QR from being scanned repeatedly.
-      setTimeout(() => {
-        lastScanned = "";
-      }, 5000);
-
     } else {
 
       showMessage(
-        "✕ ATTENDANCE NOT MARKED\n\n" +
+        "ATTENDANCE NOT MARKED\n\n" +
         (data && data.message
           ? data.message
-          : "Invalid response from attendance server."),
+          : "Invalid server response."),
         "error"
       );
-
-      setTimeout(() => {
-        lastScanned = "";
-      }, 3000);
-
     }
 
+    setTimeout(function() {
+      lastScanned = "";
+    }, 4000);
   }
 
-  // Google Apps Script calls this global callback.
+  window[callbackName] = finish;
 
-  window[callbackName] = function(data) {
-    finish(data);
-  };
-
-  // Request timeout.
-
-  requestTimer = setTimeout(() => {
+  requestTimer = setTimeout(function() {
 
     finish({
       success: false,
-      message: "Attendance server timeout. Please try again."
+      message: "Attendance server timed out. Please try again."
     });
 
   }, 30000);
-
-  // Script loading failure.
 
   script.onerror = function() {
 
     finish({
       success: false,
-      message: "Could not load Google attendance server. Check deployment URL and internet connection."
+      message: "Google attendance server failed to load."
     });
 
   };
 
-  // Build the request URL.
+  const params = new URLSearchParams({
+    action: "scan",
+    id: registrationID,
+    pin: pin,
+    callback: callbackName
+  });
 
   script.src = SCRIPT_URL + "?" + params.toString();
 
-  // Send request.
-
   document.head.appendChild(script);
-
 }
 
 
@@ -630,34 +473,35 @@ async function stopScanner() {
   }
 
   const currentScanner = scanner;
-
   scanner = null;
 
   try {
 
     await currentScanner.stop();
-
-    currentScanner.clear();
+    await currentScanner.clear();
 
     document.getElementById("startButton").disabled = false;
 
-    showMessage(
-      "SCANNER STOPPED.",
-      "waiting"
-    );
+    processing = false;
+    lastScanned = "";
+
+    showMessage("SCANNER STOPPED.", "waiting");
 
   } catch (error) {
 
     document.getElementById("startButton").disabled = false;
 
     showMessage(
-      "Unable to stop camera: " + error,
+      "Unable to stop camera:\n" + error,
       "error"
     );
-
   }
-
 }
+
+
+// ==========================================
+// 7. TEST GOOGLE APPS SCRIPT CONNECTION
+// ==========================================
 
 function testServerConnection() {
 
@@ -668,7 +512,10 @@ function testServerConnection() {
     return;
   }
 
-  showMessage("Testing GitHub-to-Google connection...", "waiting");
+  showMessage(
+    "Testing GitHub-to-Google connection...",
+    "waiting"
+  );
 
   const callbackName = "ccTest_" + Date.now();
   const script = document.createElement("script");
@@ -682,11 +529,13 @@ function testServerConnection() {
 
   let finished = false;
 
-  const timer = setTimeout(() => {
+  const timer = setTimeout(function() {
+
     finish({
       success: false,
-      message: "TIMEOUT: GitHub page did not receive the Google callback."
+      message: "Google server response timed out."
     });
+
   }, 20000);
 
   function finish(data) {
@@ -702,10 +551,14 @@ function testServerConnection() {
       script.parentNode.removeChild(script);
     }
 
-    if (data && data.message === "Participant registration not found.") {
+    if (
+      data &&
+      data.message === "Participant registration not found."
+    ) {
 
       showMessage(
-        "✓ GITHUB CONNECTION SUCCESSFUL!\n\nGoogle Apps Script is responding correctly.\nPIN authentication successful.",
+        "GITHUB CONNECTION SUCCESSFUL!\n\n" +
+        "Google Apps Script is responding correctly.",
         "success"
       );
 
@@ -713,10 +566,11 @@ function testServerConnection() {
 
       showMessage(
         "SERVER RESPONSE:\n" +
-        (data && data.message ? data.message : JSON.stringify(data)),
+        (data && data.message
+          ? data.message
+          : JSON.stringify(data)),
         "error"
       );
-
     }
   }
 
@@ -726,7 +580,7 @@ function testServerConnection() {
 
     finish({
       success: false,
-      message: "SCRIPT LOAD ERROR: Google response could not be loaded into GitHub."
+      message: "Google server script failed to load."
     });
 
   };
@@ -734,13 +588,7 @@ function testServerConnection() {
   script.src = SCRIPT_URL + "?" + params.toString();
 
   document.head.appendChild(script);
-
 }
-
-
-// ==========================================
-// 7. END OF SCRIPT
-// ==========================================
 
 </script>
 
