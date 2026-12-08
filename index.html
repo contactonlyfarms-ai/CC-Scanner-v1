@@ -243,6 +243,7 @@ function showMessage(message, type) {
 
 
 async function startScanner() {
+  showMessage("START BUTTON CLICKED — CHECKING CAMERA...", "waiting");
 
   const pin = document.getElementById("pin").value.trim();
 
