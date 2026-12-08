@@ -7,7 +7,7 @@
 
 <title>Cockroach Club | Attendance Scanner</title>
 
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8"></script>
 
 <style>
 * {
@@ -16,121 +16,134 @@
 
 body {
   margin: 0;
-  padding: 20px;
+  padding: 22px 15px;
   min-height: 100vh;
   background: #090909;
-  color: white;
+  color: #ffffff;
   font-family: Arial, sans-serif;
   text-align: center;
 }
 
 .container {
-  max-width: 480px;
+  width: 100%;
+  max-width: 500px;
   margin: 20px auto;
   padding: 25px 20px;
   background: #171717;
   border: 1px solid #D4AF37;
   border-radius: 18px;
-  box-shadow: 0 0 20px rgba(212,175,55,.12);
+  box-shadow: 0 0 25px rgba(212,175,55,0.12);
 }
 
 .logo {
-  font-size: 27px;
-  font-weight: bold;
+  width: 85px;
+  height: 85px;
+  margin: 5px auto 12px;
+  border: 2px solid #D4AF37;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #D4AF37;
-  letter-spacing: 3px;
-  margin: 10px 0;
+  font-size: 28px;
+  font-weight: bold;
 }
 
 h2 {
-  font-size: 20px;
-  margin-top: 12px;
+  color: #D4AF37;
+  margin: 10px 0;
+  letter-spacing: 2px;
+}
+
+h3 {
+  font-size: 17px;
+  margin: 15px 0;
 }
 
 .subtitle {
-  color: #bbb;
+  color: #aaa;
   font-size: 13px;
-  margin: 20px 0;
+  margin-bottom: 25px;
 }
 
 input {
   width: 100%;
-  padding: 15px;
+  padding: 16px;
   margin: 10px 0;
   border: 1px solid #D4AF37;
-  border-radius: 8px;
+  border-radius: 9px;
   background: #222;
   color: white;
   font-size: 18px;
   text-align: center;
+  letter-spacing: 3px;
+  outline: none;
 }
 
 button {
   width: 100%;
-  padding: 15px;
-  margin-top: 12px;
+  padding: 16px;
+  margin-top: 13px;
   background: #D4AF37;
   color: #111;
   border: none;
-  border-radius: 8px;
-  font-weight: bold;
+  border-radius: 9px;
   font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
 }
 
 button:disabled {
-  opacity: .5;
+  opacity: 0.5;
   cursor: not-allowed;
-}
-
-.stop-button {
-  background: #333;
-  color: #D4AF37;
-  border: 1px solid #D4AF37;
 }
 
 #reader {
   width: 100%;
-  margin-top: 20px;
+  margin-top: 22px;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 #result {
+  margin-top: 20px;
+  padding: 17px;
+  border-radius: 9px;
   white-space: pre-line;
   overflow-wrap: anywhere;
-  margin-top: 20px;
-  padding: 18px 12px;
-  border-radius: 9px;
   font-size: 15px;
   line-height: 1.6;
-}
-
-.waiting {
-  background: #333;
-  color: #FFD700;
 }
 
 .success {
   background: #153d22;
   color: #8cff9b;
+  border: 1px solid #399b51;
 }
 
 .error {
   background: #481919;
-  color: #ff9a9a;
+  color: #ffaaaa;
+  border: 1px solid #a33a3a;
+}
+
+.waiting {
+  background: #303030;
+  color: #FFD700;
+  border: 1px solid #806b27;
 }
 
 .small {
+  color: #999;
   font-size: 12px;
-  color: #aaa;
+  line-height: 1.6;
   margin-top: 22px;
 }
 
-.status {
-  color: #D4AF37;
-  font-size: 12px;
-  margin-top: 12px;
+.footer {
+  margin-top: 25px;
+  color: #777;
+  font-size: 11px;
 }
 
 </style>
@@ -140,22 +153,25 @@ button:disabled {
 
 <div class="container">
 
-  <div class="logo">COCKROACH CLUB</div>
+  <div class="logo">CC</div>
 
-  <h2>VOLUNTEER ATTENDANCE SCANNER</h2>
+  <h2>COCKROACH CLUB</h2>
+
+  <h3>VOLUNTEER ATTENDANCE SCANNER</h3>
 
   <p class="subtitle">
-    Authorized Volunteers Only
+    Authorized volunteers only
   </p>
 
   <input
     type="password"
     id="pin"
-    placeholder="Enter Volunteer PIN"
+    placeholder="ENTER VOLUNTEER PIN"
     autocomplete="off"
+    inputmode="numeric"
   >
 
-  <button id="startBtn" onclick="startScanner()">
+  <button id="startButton" onclick="startScanner()">
     START QR SCANNER
   </button>
 
@@ -165,59 +181,60 @@ button:disabled {
     Scanner not started.
   </div>
 
-  <button
-    id="stopBtn"
-    class="stop-button"
-    onclick="stopScanner()"
-  >
+  <button id="stopButton" onclick="stopScanner()">
     STOP SCANNER
   </button>
 
-  <div class="status" id="connectionStatus">
-    COCKROACH CLUB ATTENDANCE SYSTEM
-  </div>
-
   <p class="small">
-    Please scan the participant's official registration QR code.
+    Scan the participant's official Cockroach Club
+    registration QR code at the event entrance.
   </p>
+
+  <div class="footer">
+    COCKROACH CLUB © 2026
+    <br>
+    OFFICIAL ATTENDANCE SYSTEM
+  </div>
 
 </div>
 
 <script>
 
-// =====================================
+// ==========================================
 // 1. GOOGLE APPS SCRIPT CONNECTION
-// =====================================
+// ==========================================
 
 const SCRIPT_URL =
 "https://script.google.com/macros/s/AKfycbzC4_qTHJKGZQZOEmeviabHfNHwQVT2S8N9mQNKRneuRAN1icrQYrGMhKMWYNQjWjtw/exec";
 
-// =====================================
-// 2. SCANNER VARIABLES
-// =====================================
+
+// ==========================================
+// 2. SCANNER SETTINGS
+// ==========================================
 
 let scanner = null;
 let processing = false;
 let lastScanned = "";
-let scanLock = false;
-let callbackCounter = 0;
+let requestTimer = null;
 
-// =====================================
-// 3. DISPLAY MESSAGE
-// =====================================
+
+// ==========================================
+// 3. DISPLAY MESSAGES
+// ==========================================
 
 function showMessage(message, type) {
 
   const result = document.getElementById("result");
 
   result.className = type;
-  result.textContent = message;
+  result.innerText = message;
 
 }
 
-// =====================================
+
+// ==========================================
 // 4. START QR SCANNER
-// =====================================
+// ==========================================
 
 async function startScanner() {
 
@@ -231,13 +248,13 @@ async function startScanner() {
   if (scanner) return;
 
   if (typeof Html5Qrcode === "undefined") {
-    showMessage("QR scanner library could not load.", "error");
+    showMessage("QR scanner library could not load. Check internet connection.", "error");
     return;
   }
 
   scanner = new Html5Qrcode("reader");
 
-  document.getElementById("startBtn").disabled = true;
+  document.getElementById("startButton").disabled = true;
 
   try {
 
@@ -259,7 +276,7 @@ async function startScanner() {
 
     scanner = null;
 
-    document.getElementById("startBtn").disabled = false;
+    document.getElementById("startButton").disabled = false;
 
     showMessage(
       "Camera error: " + error,
@@ -270,33 +287,23 @@ async function startScanner() {
 
 }
 
-// =====================================
-// 5. EXTRACT REGISTRATION ID
-// =====================================
 
-function extractRegistrationId(text) {
-
-  const match = String(text).match(/CC-CST\d{6}/);
-
-  return match ? match[0] : "";
-
-}
-
-// =====================================
-// 6. PROCESS SCANNED QR
-// =====================================
+// ==========================================
+// 5. SEND ATTENDANCE REQUEST
+// ==========================================
 
 function onScanSuccess(decodedText) {
 
-  if (processing || scanLock) return;
+  const registrationID = decodedText.trim();
 
-  const registrationId =
-    extractRegistrationId(decodedText.trim());
+  if (processing || registrationID === lastScanned) {
+    return;
+  }
 
-  if (!registrationId) {
+  if (!/^CC-CST\d{6}$/.test(registrationID)) {
 
     showMessage(
-      "INVALID COCKROACH CLUB QR CODE",
+      "Invalid Cockroach Club QR code.",
       "error"
     );
 
@@ -307,40 +314,30 @@ function onScanSuccess(decodedText) {
 
   if (!pin) {
 
-    showMessage("Please enter volunteer PIN.", "error");
+    showMessage("Volunteer PIN missing.", "error");
     return;
 
   }
 
   processing = true;
-  scanLock = true;
-  lastScanned = registrationId;
+  lastScanned = registrationID;
 
   showMessage(
-    "VERIFYING REGISTRATION...\n\n" + registrationId,
+    "CONNECTING TO ATTENDANCE SERVER...\n\nPlease wait.",
     "waiting"
   );
 
-  sendAttendanceRequest(registrationId, pin);
-
-}
-
-// =====================================
-// 7. SEND ATTENDANCE REQUEST
-// =====================================
-
-function sendAttendanceRequest(registrationId, pin) {
-
   const callbackName =
-    "ccCallback_" + Date.now() + "_" + (++callbackCounter);
+    "ccCallback_" + Date.now() + "_" +
+    Math.floor(Math.random() * 100000);
 
   const params = new URLSearchParams();
 
   params.append("action", "scan");
-  params.append("id", registrationId);
+  params.append("id", registrationID);
   params.append("pin", pin);
   params.append("callback", callbackName);
-  params.append("_", Date.now());
+  params.append("_", Date.now().toString());
 
   const script = document.createElement("script");
 
@@ -348,22 +345,12 @@ function sendAttendanceRequest(registrationId, pin) {
 
   let finished = false;
 
-  const timeout = setTimeout(() => {
+  function cleanup() {
 
-    finish({
-      success: false,
-      message: "Attendance server timed out. Please retry."
-    });
-
-  }, 30000);
-
-  function finish(data) {
-
-    if (finished) return;
-
-    finished = true;
-
-    clearTimeout(timeout);
+    if (requestTimer) {
+      clearTimeout(requestTimer);
+      requestTimer = null;
+    }
 
     delete window[callbackName];
 
@@ -371,90 +358,104 @@ function sendAttendanceRequest(registrationId, pin) {
       script.parentNode.removeChild(script);
     }
 
+  }
+
+  function finish(data) {
+
+    if (finished) return;
+
+    finished = true;
+
+    cleanup();
+
     processing = false;
 
     if (data && data.success === true) {
 
       showMessage(
         "✓ ATTENDANCE SUCCESSFUL!\n\n" +
-        "Name: " + (data.name || "Participant") + "\n" +
-        "Registration ID: " + (data.id || registrationId) +
-        "\n\nAttendance has been recorded.",
+        "Participant: " + (data.name || "Registered participant") +
+        "\nRegistration ID: " + (data.id || registrationID) +
+        "\nStatus: PRESENT",
         "success"
       );
+
+      // Keep the same QR from being scanned repeatedly.
+      setTimeout(() => {
+        lastScanned = "";
+      }, 5000);
 
     } else {
 
       showMessage(
-        "✕ ATTENDANCE NOT COMPLETED\n\n" +
+        "✕ ATTENDANCE NOT MARKED\n\n" +
         (data && data.message
           ? data.message
-          : "Invalid server response."),
+          : "Invalid response from attendance server."),
         "error"
       );
 
+      setTimeout(() => {
+        lastScanned = "";
+      }, 3000);
+
     }
-
-    setTimeout(() => {
-
-      scanLock = false;
-      lastScanned = "";
-
-    }, 3000);
 
   }
 
-  // Register callback before loading script
+  // Google Apps Script calls this global callback.
 
-  window[callbackName] = finish;
+  window[callbackName] = function(data) {
+    finish(data);
+  };
 
-  script.onerror = function(event) {
+  // Request timeout.
 
-    console.error("Attendance request failed:", event);
+  requestTimer = setTimeout(() => {
 
     finish({
       success: false,
-      message: "Could not load attendance server. Check connection and deployment URL."
+      message: "Attendance server timeout. Please try again."
+    });
+
+  }, 30000);
+
+  // Script loading failure.
+
+  script.onerror = function() {
+
+    finish({
+      success: false,
+      message: "Could not load Google attendance server. Check deployment URL and internet connection."
     });
 
   };
 
-  script.onload = function() {
-
-    if (!finished) {
-
-      console.warn(
-        "Script loaded but server callback is still pending."
-      );
-
-    }
-
-  };
+  // Build the request URL.
 
   script.src = SCRIPT_URL + "?" + params.toString();
+
+  // Send request.
 
   document.head.appendChild(script);
 
 }
 
-// =====================================
-// 8. STOP QR SCANNER
-// =====================================
+
+// ==========================================
+// 6. STOP QR SCANNER
+// ==========================================
 
 async function stopScanner() {
 
   if (!scanner) {
-
-    showMessage("Scanner is already stopped.", "waiting");
+    showMessage("Scanner is not running.", "waiting");
     return;
-
   }
 
   const currentScanner = scanner;
 
   scanner = null;
-
-  document.getElementById("startBtn").disabled = false;
 
   try {
 
@@ -462,12 +463,16 @@ async function stopScanner() {
 
     currentScanner.clear();
 
+    document.getElementById("startButton").disabled = false;
+
     showMessage(
       "SCANNER STOPPED.",
       "waiting"
     );
 
   } catch (error) {
+
+    document.getElementById("startButton").disabled = false;
 
     showMessage(
       "Unable to stop camera: " + error,
@@ -478,12 +483,10 @@ async function stopScanner() {
 
 }
 
-// =====================================
-// 9. INITIAL STATUS
-// =====================================
 
-document.getElementById("connectionStatus").textContent =
-  "COCKROACH CLUB | OFFICIAL ATTENDANCE SYSTEM";
+// ==========================================
+// 7. END OF SCRIPT
+// ==========================================
 
 </script>
 
