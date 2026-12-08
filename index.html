@@ -3,190 +3,268 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cockroach Club | Registration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Cockroach Club | Registration & Attendance</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode"></script>
 
 <style>
 :root {
-  --gold: #e8bd62;
-  --dark: #101010;
-  --panel: rgba(12,12,12,.91);
+  --gold:#e8bd62;
+  --dark:#101010;
+  --panel:rgba(13,13,13,.94);
+  --green:#176b3a;
+  --red:#8c2929;
+  --blue:#244e70;
 }
-* { box-sizing: border-box; }
+* {box-sizing:border-box}
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  color: white;
-  font-family: Arial, sans-serif;
+  margin:0;
+  min-height:100vh;
+  color:#fff;
+  font-family:Arial,sans-serif;
   background:
-    linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.88)),
+    linear-gradient(rgba(0,0,0,.76),rgba(0,0,0,.9)),
     url("https://drive.google.com/uc?export=view&id=1gphScywGqWhp7_wjNxJ_f13eb83Org_v")
-    center/cover fixed no-repeat;
+    center center/cover fixed no-repeat;
 }
 
 header {
-  text-align: center;
-  padding: 22px 12px 10px;
+  text-align:center;
+  padding:22px 12px 14px;
 }
 
 .logo {
-  width: 115px;
-  height: 115px;
-  object-fit: contain;
-  border-radius: 50%;
-  background: white;
-  padding: 5px;
+  width:110px;
+  height:110px;
+  object-fit:contain;
+  border-radius:50%;
+  background:#fff;
+  padding:5px;
+  box-shadow:0 0 20px rgba(232,189,98,.4);
 }
 
 h1 {
-  color: var(--gold);
-  margin: 12px 0 4px;
-  letter-spacing: 2px;
+  color:var(--gold);
+  letter-spacing:2px;
+  margin:12px 0 5px;
+  font-size:27px;
 }
 
 .subtitle {
-  color: #ddd;
-  font-size: 13px;
-  letter-spacing: 2px;
+  color:#ddd;
+  font-size:12px;
+  letter-spacing:3px;
 }
 
 .container {
-  width: min(94%, 520px);
-  margin: 15px auto 40px;
-  background: var(--panel);
-  border: 1px solid rgba(232,189,98,.55);
-  border-radius: 15px;
-  padding: 22px;
-  box-shadow: 0 10px 35px #000;
+  width:min(95%,650px);
+  margin:12px auto 35px;
+  padding:20px;
+  background:var(--panel);
+  border:1px solid rgba(232,189,98,.55);
+  border-radius:16px;
+  box-shadow:0 12px 35px #000;
 }
 
 .tabs {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 22px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin-bottom:20px;
 }
 
 .tabs button {
-  flex: 1;
-  background: #292929;
-  color: white;
-  border: 1px solid #555;
-  padding: 12px 5px;
-  border-radius: 8px;
-  cursor: pointer;
+  padding:12px 5px;
+  border:1px solid #555;
+  border-radius:8px;
+  background:#252525;
+  color:#fff;
+  font-weight:bold;
+  font-size:12px;
+  cursor:pointer;
 }
 
 .tabs button.active {
-  background: var(--gold);
-  color: #111;
-  font-weight: bold;
+  background:var(--gold);
+  color:#111;
+  border-color:var(--gold);
 }
 
+.section {display:none}
+.section.active {display:block}
+
 h2 {
-  color: var(--gold);
-  text-align: center;
-  font-size: 21px;
+  text-align:center;
+  color:var(--gold);
+  font-size:21px;
+  margin:10px 0 20px;
 }
 
 label {
-  display: block;
-  margin: 13px 0 6px;
-  font-size: 13px;
-  color: #eee;
+  display:block;
+  margin:13px 0 6px;
+  color:#eee;
+  font-size:13px;
 }
 
-input, select {
-  width: 100%;
-  padding: 13px;
-  border-radius: 7px;
-  border: 1px solid #666;
-  background: #202020;
-  color: white;
-  font-size: 15px;
-  outline: none;
+input,select {
+  width:100%;
+  padding:13px;
+  background:#202020;
+  color:#fff;
+  border:1px solid #666;
+  border-radius:7px;
+  font-size:15px;
 }
 
-input:focus, select:focus {
-  border-color: var(--gold);
+input:focus,select:focus {
+  outline:none;
+  border-color:var(--gold);
+}
+
+button {
+  cursor:pointer;
 }
 
 .main-btn {
-  width: 100%;
-  margin-top: 20px;
-  padding: 14px;
-  border: none;
-  border-radius: 8px;
-  background: var(--gold);
-  color: #111;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
+  width:100%;
+  margin-top:15px;
+  padding:14px;
+  border:0;
+  border-radius:8px;
+  background:var(--gold);
+  color:#111;
+  font-size:15px;
+  font-weight:bold;
 }
 
 .main-btn:disabled {
-  opacity: .55;
-  cursor: wait;
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.secondary-btn {
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  background:#292929;
+  color:white;
+  border:1px solid #777;
+  border-radius:8px;
+  font-weight:bold;
 }
 
 .status {
-  margin-top: 15px;
-  padding: 12px;
-  border-radius: 7px;
-  display: none;
-  text-align: center;
-  overflow-wrap: anywhere;
+  display:none;
+  margin-top:14px;
+  padding:12px;
+  border-radius:8px;
+  text-align:center;
+  overflow-wrap:anywhere;
+  line-height:1.5;
 }
 
-.success { display: block; background: #17452a; }
-.error { display: block; background: #652323; }
-.info { display: block; background: #263d54; }
+.status.success {display:block;background:var(--green)}
+.status.error {display:block;background:var(--red)}
+.status.info {display:block;background:var(--blue)}
 
-#result, #scannerSection { display: none; }
+.dashboard-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin:15px 0;
+}
+
+.stat-card {
+  background:#222;
+  border:1px solid #555;
+  border-radius:10px;
+  padding:14px 5px;
+  text-align:center;
+}
+
+.stat-number {
+  display:block;
+  color:var(--gold);
+  font-size:27px;
+  font-weight:bold;
+}
+
+.stat-label {
+  display:block;
+  font-size:11px;
+  color:#ddd;
+  margin-top:5px;
+}
+
+.participant-card {
+  display:none;
+  background:#202020;
+  border:1px solid #555;
+  border-radius:9px;
+  padding:15px;
+  margin-top:15px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
 
 #qrcode {
-  display: flex;
-  justify-content: center;
-  background: white;
-  padding: 15px;
-  margin: 15px auto;
-  width: fit-content;
-  border-radius: 8px;
-}
-
-#qrcode img, #qrcode canvas {
-  max-width: 100%;
-}
-
-.participant {
-  background: #202020;
-  padding: 14px;
-  border-radius: 8px;
-  margin-top: 15px;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
+  display:flex;
+  justify-content:center;
+  background:white;
+  padding:15px;
+  width:fit-content;
+  margin:18px auto;
+  border-radius:9px;
 }
 
 #reader {
-  width: 100%;
-  margin-top: 15px;
-  overflow: hidden;
-  border-radius: 8px;
+  width:100%;
+  margin-top:15px;
+  overflow:hidden;
+  border-radius:8px;
 }
 
 .small {
-  color: #bbb;
-  text-align: center;
-  font-size: 12px;
-  margin-top: 18px;
+  text-align:center;
+  font-size:12px;
+  color:#bbb;
+  line-height:1.6;
+  margin-top:18px;
 }
 
-@media(max-width:420px) {
-  .container { padding: 16px; }
-  .logo { width: 95px; height: 95px; }
+.footer {
+  text-align:center;
+  color:#999;
+  font-size:11px;
+  padding:15px;
+}
+
+@media(max-width:450px) {
+  .container {padding:15px}
+  .logo {width:90px;height:90px}
+  h1 {font-size:22px}
+  .tabs button {font-size:10px}
+  .stat-number {font-size:23px}
+}
+
+@media print {
+  body {background:white;color:black}
+  header,.tabs,.no-print,#registrationForm,.footer {
+    display:none!important;
+  }
+  .container {
+    background:white;
+    color:black;
+    border:0;
+    box-shadow:none;
+  }
+  #result {display:block!important}
+  .participant-card {color:black;background:white}
 }
 </style>
 </head>
@@ -194,37 +272,82 @@ input:focus, select:focus {
 <body>
 
 <header>
-  <img class="logo"
-       src="https://drive.google.com/uc?export=view&id=1mUdhWm6v8BW5h6MWbixnaqNC23X86xXl"
-       alt="Cockroach Club Logo"
-       onerror="this.style.display='none'">
+  <img
+    class="logo"
+    src="https://drive.google.com/uc?export=view&id=1mUdhWm6v8BW5h6MWbixnaqNC23X86xXl"
+    alt="Cockroach Club Logo"
+    onerror="this.style.display='none'">
 
   <h1>COCKROACH CLUB</h1>
-  <div class="subtitle">REGISTRATION & ATTENDANCE</div>
+  <div class="subtitle">REGISTRATION • COMMUNITY • ATTENDANCE</div>
 </header>
 
 <main class="container">
 
-  <div class="tabs">
-    <button id="registrationTab" class="active"
-      onclick="showTab('registration')">REGISTRATION</button>
-    <button id="scannerTab"
-      onclick="showTab('scanner')">QR ATTENDANCE</button>
-  </div>
+  <nav class="tabs no-print">
+    <button id="tabDashboard" onclick="showSection('dashboard')">
+      DASHBOARD
+    </button>
+    <button id="tabRegistration" class="active"
+      onclick="showSection('registration')">
+      REGISTER
+    </button>
+    <button id="tabAttendance" onclick="showSection('attendance')">
+      ATTENDANCE
+    </button>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="section">
+    <h2>ATTENDANCE DASHBOARD</h2>
+
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <span class="stat-number" id="totalCount">—</span>
+        <span class="stat-label">TOTAL REGISTERED</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-number" id="presentCount">—</span>
+        <span class="stat-label">PRESENT</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-number" id="absentCount">—</span>
+        <span class="stat-label">NOT MARKED</span>
+      </div>
+    </div>
+
+    <div id="dashboardStatus" class="status"></div>
+
+    <button class="main-btn" onclick="loadDashboard()">
+      REFRESH DASHBOARD
+    </button>
+
+    <button class="secondary-btn" onclick="downloadSummary()">
+      DOWNLOAD SUMMARY CSV
+    </button>
+
+    <p class="small">
+      Summary report contains total registrations, present and not-marked
+      counts. It does not include participant personal details.
+    </p>
+  </section>
 
   <!-- REGISTRATION -->
-  <section id="registrationSection">
+  <section id="registration" class="section active">
     <h2>PARTICIPANT REGISTRATION</h2>
 
     <form id="registrationForm">
 
       <label>Full Name *</label>
       <input id="fullName" type="text" required
-        placeholder="Enter your full name">
+        minlength="2" placeholder="Enter full name">
 
       <label>Mobile Number *</label>
-      <input id="mobileNumber" type="tel" inputmode="numeric"
-        maxlength="10" pattern="[0-9]{10}" required
+      <input id="mobileNumber" type="tel"
+        inputmode="numeric" maxlength="10"
+        pattern="[0-9]{10}" required
         placeholder="10-digit mobile number">
 
       <label>Age *</label>
@@ -244,67 +367,92 @@ input:focus, select:focus {
       <input id="location" type="text" required
         placeholder="City / Area">
 
-      <button class="main-btn" id="registerButton" type="submit">
+      <button type="submit" class="main-btn" id="registerButton">
         REGISTER NOW
       </button>
     </form>
 
     <div id="registrationStatus" class="status"></div>
 
-    <div id="result">
+    <div id="result" style="display:none">
       <h2>REGISTRATION SUCCESSFUL</h2>
-      <div class="participant" id="participantDetails"></div>
+
+      <div id="registrationDetails" class="participant-card"
+        style="display:block"></div>
+
       <div id="qrcode"></div>
+
       <p class="small">
-        Save your Registration ID and QR code.
-        Show this QR code at the attendance desk.
+        Save your registration ID and QR code.
+        Present this QR code at the attendance desk.
       </p>
-      <button class="main-btn" onclick="window.print()">
+
+      <button class="main-btn no-print" onclick="printRegistration()">
         PRINT REGISTRATION
       </button>
     </div>
   </section>
 
-  <!-- ATTENDANCE SCANNER -->
-  <section id="scannerSection">
+  <!-- ATTENDANCE -->
+  <section id="attendance" class="section">
     <h2>VOLUNTEER ATTENDANCE</h2>
 
     <label>Volunteer PIN</label>
     <input id="volunteerPin" type="password"
-      inputmode="numeric" placeholder="Enter your private PIN">
+      inputmode="numeric" autocomplete="off"
+      placeholder="Enter private volunteer PIN">
 
     <button class="main-btn" id="startScannerButton"
-      onclick="startScanner()">START QR SCANNER</button>
+      onclick="startScanner()">
+      START QR SCANNER
+    </button>
 
     <div id="reader"></div>
 
     <div id="scanStatus" class="status"></div>
-    <div id="participantCard" class="participant"
-      style="display:none"></div>
+
+    <div id="participantCard" class="participant-card"></div>
 
     <button id="attendanceButton" class="main-btn"
       style="display:none" onclick="confirmAttendance()">
       MARK ATTENDANCE
     </button>
+
+    <button id="nextParticipantButton" class="secondary-btn"
+      style="display:none" onclick="scanNextParticipant()">
+      SCAN NEXT PARTICIPANT
+    </button>
+
+    <button class="secondary-btn" onclick="stopScanner()">
+      STOP CAMERA
+    </button>
+
+    <p class="small">
+      Volunteer PIN is required to mark attendance.
+      Each participant can be marked present only once.
+    </p>
   </section>
 
-  <p class="small">
-    COCKROACH CLUB © 2026
-  </p>
 </main>
+
+<div class="footer">
+  COCKROACH CLUB © 2026
+</div>
 
 <script>
 /********************************************************
- * COCKROACH CLUB FRONTEND CONFIGURATION
+ * COCKROACH CLUB — FRONTEND CONFIGURATION
+ * Existing Apps Script backend is unchanged.
  ********************************************************/
 
 const API_URL =
 "https://script.google.com/macros/s/AKfycbzC3mcNojnMsoPFJRgU5f25TIiXdwnNUQAxmZkco7KSPOU74AQ7YnzjCyBWbWqdNOPH3A/exec";
 
 let scanner = null;
+let scannerRunning = false;
+let scanInProgress = false;
 let scannedId = "";
 let currentParticipant = null;
-let scannerRunning = false;
 
 /********************************************************
  * JSONP API CONNECTION
@@ -312,9 +460,10 @@ let scannerRunning = false;
 
 function callAPI(action, params = {}) {
   return new Promise((resolve, reject) => {
+
     const callbackName =
       "ccCallback_" + Date.now() + "_" +
-      Math.floor(Math.random() * 100000);
+      Math.floor(Math.random() * 1000000);
 
     const script = document.createElement("script");
 
@@ -326,10 +475,8 @@ function callAPI(action, params = {}) {
 
     const timeout = setTimeout(() => {
       cleanup();
-      reject(new Error(
-        "Server did not respond. Check deployment and internet connection."
-      ));
-    }, 20000);
+      reject(new Error("Google server did not respond. Please try again."));
+    }, 25000);
 
     function cleanup() {
       clearTimeout(timeout);
@@ -345,35 +492,13 @@ function callAPI(action, params = {}) {
     script.onerror = function() {
       cleanup();
       reject(new Error(
-        "Unable to connect to Google Apps Script server."
+        "Unable to load Google Apps Script response. Check internet connection."
       ));
     };
 
     script.src = API_URL + "?" + query.toString();
     document.body.appendChild(script);
   });
-}
-
-/********************************************************
- * TAB SWITCHING
- ********************************************************/
-
-function showTab(tab) {
-  document.getElementById("registrationSection").style.display =
-    tab === "registration" ? "block" : "none";
-
-  document.getElementById("scannerSection").style.display =
-    tab === "scanner" ? "block" : "none";
-
-  document.getElementById("registrationTab")
-    .classList.toggle("active", tab === "registration");
-
-  document.getElementById("scannerTab")
-    .classList.toggle("active", tab === "scanner");
-
-  if (tab === "registration" && scannerRunning) {
-    stopScanner();
-  }
 }
 
 /********************************************************
@@ -387,6 +512,143 @@ function showStatus(id, message, type) {
 }
 
 /********************************************************
+ * HTML ESCAPING
+ ********************************************************/
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+/********************************************************
+ * NAVIGATION
+ ********************************************************/
+
+function showSection(section) {
+
+  document.querySelectorAll(".section").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  document.querySelectorAll(".tabs button").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  document.getElementById(section).classList.add("active");
+
+  const tabMap = {
+    dashboard:"tabDashboard",
+    registration:"tabRegistration",
+    attendance:"tabAttendance"
+  };
+
+  document.getElementById(tabMap[section]).classList.add("active");
+
+  if (section === "dashboard") {
+    loadDashboard();
+  }
+
+  if (section !== "attendance" && scannerRunning) {
+    stopScanner();
+  }
+}
+
+/********************************************************
+ * DASHBOARD
+ ********************************************************/
+
+async function loadDashboard() {
+
+  showStatus(
+    "dashboardStatus",
+    "Loading latest attendance figures...",
+    "info"
+  );
+
+  try {
+    const data = await callAPI("stats");
+
+    if (!data.success) {
+      throw new Error(data.message || "Unable to load dashboard.");
+    }
+
+    document.getElementById("totalCount").textContent =
+      data.totalRegistrations;
+
+    document.getElementById("presentCount").textContent =
+      data.present;
+
+    document.getElementById("absentCount").textContent =
+      data.absent;
+
+    showStatus(
+      "dashboardStatus",
+      "Dashboard updated successfully.",
+      "success"
+    );
+
+  } catch(error) {
+    showStatus("dashboardStatus", error.message, "error");
+  }
+}
+
+/********************************************************
+ * SUMMARY CSV DOWNLOAD
+ ********************************************************/
+
+function downloadSummary() {
+
+  const total = document.getElementById("totalCount").textContent;
+  const present = document.getElementById("presentCount").textContent;
+  const absent = document.getElementById("absentCount").textContent;
+
+  if (total === "—" || present === "—" || absent === "—") {
+    showStatus(
+      "dashboardStatus",
+      "Refresh the dashboard before downloading.",
+      "error"
+    );
+    return;
+  }
+
+  const rows = [
+    ["Cockroach Club Attendance Summary"],
+    ["Generated", new Date().toLocaleString()],
+    [],
+    ["Total Registrations", total],
+    ["Present", present],
+    ["Not Marked", absent]
+  ];
+
+  const csv = rows.map(row =>
+    row.map(value =>
+      '"' + String(value ?? "").replace(/"/g, '""') + '"'
+    ).join(",")
+  ).join("\r\n");
+
+  const blob = new Blob(["\uFEFF" + csv], {
+    type:"text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "Cockroach_Club_Attendance_Summary.csv";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+}
+
+/********************************************************
  * REGISTRATION
  ********************************************************/
 
@@ -396,14 +658,13 @@ document.getElementById("registrationForm")
   event.preventDefault();
 
   const button = document.getElementById("registerButton");
-  const statusId = "registrationStatus";
 
   const data = {
-    fullName: document.getElementById("fullName").value.trim(),
-    mobileNumber: document.getElementById("mobileNumber").value.trim(),
-    age: document.getElementById("age").value,
-    gender: document.getElementById("gender").value,
-    location: document.getElementById("location").value.trim()
+    fullName:document.getElementById("fullName").value.trim(),
+    mobileNumber:document.getElementById("mobileNumber").value.trim(),
+    age:document.getElementById("age").value,
+    gender:document.getElementById("gender").value,
+    location:document.getElementById("location").value.trim()
   };
 
   button.disabled = true;
@@ -411,37 +672,49 @@ document.getElementById("registrationForm")
 
   document.getElementById("result").style.display = "none";
 
-  showStatus(statusId, "Submitting registration...", "info");
+  showStatus(
+    "registrationStatus",
+    "Submitting your registration...",
+    "info"
+  );
 
   try {
+
     const response = await callAPI("register", {
-      data: JSON.stringify(data)
+      data:JSON.stringify(data)
     });
 
     if (!response.success) {
       throw new Error(response.message || "Registration failed.");
     }
 
-    document.getElementById("participantDetails").innerHTML = `
+    document.getElementById("registrationDetails").innerHTML = `
       <strong>Registration ID:</strong>
       ${escapeHTML(response.registrationId)}<br>
-      <strong>Name:</strong>
-      ${escapeHTML(response.fullName)}
+      <strong>Full Name:</strong>
+      ${escapeHTML(response.fullName)}<br>
+      <strong>Status:</strong> REGISTERED
     `;
 
     document.getElementById("qrcode").innerHTML = "";
 
+    if (!window.QRCode) {
+      throw new Error(
+        "Registration saved, but QR code library failed to load. Keep your Registration ID."
+      );
+    }
+
     new QRCode(document.getElementById("qrcode"), {
-      text: response.registrationId,
-      width: 210,
-      height: 210,
-      correctLevel: QRCode.CorrectLevel.H
+      text:response.registrationId,
+      width:220,
+      height:220,
+      correctLevel:QRCode.CorrectLevel.H
     });
 
     document.getElementById("result").style.display = "block";
 
     showStatus(
-      statusId,
+      "registrationStatus",
       "Registration completed successfully!",
       "success"
     );
@@ -449,7 +722,7 @@ document.getElementById("registrationForm")
     document.getElementById("registrationForm").reset();
 
   } catch(error) {
-    showStatus(statusId, error.message, "error");
+    showStatus("registrationStatus", error.message, "error");
 
   } finally {
     button.disabled = false;
@@ -458,28 +731,22 @@ document.getElementById("registrationForm")
 });
 
 /********************************************************
- * SAFE HTML TEXT
+ * PRINT REGISTRATION
  ********************************************************/
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    }[char];
-  });
+function printRegistration() {
+  window.print();
 }
 
 /********************************************************
- * QR SCANNER
+ * QR SCANNER START
  ********************************************************/
 
 async function startScanner() {
 
-  const pin = document.getElementById("volunteerPin").value;
+  if (scannerRunning) return;
+
+  const pin = document.getElementById("volunteerPin").value.trim();
 
   if (!pin) {
     showStatus("scanStatus", "Enter volunteer PIN first.", "error");
@@ -487,12 +754,20 @@ async function startScanner() {
   }
 
   if (!window.Html5Qrcode) {
-    showStatus("scanStatus", "QR scanner library failed to load.", "error");
+    showStatus("scanStatus", "QR scanner library did not load.", "error");
     return;
   }
 
+  const button = document.getElementById("startScannerButton");
+  button.disabled = true;
+
   try {
-    document.getElementById("startScannerButton").disabled = true;
+
+    showStatus(
+      "scanStatus",
+      "Requesting camera permission...",
+      "info"
+    );
 
     scanner = new Html5Qrcode("reader");
 
@@ -502,15 +777,16 @@ async function startScanner() {
       throw new Error("No camera found on this device.");
     }
 
-    const camera = cameras.find(c =>
-      /back|rear|environment/i.test(c.label)
+    const selectedCamera = cameras.find(camera =>
+      /back|rear|environment/i.test(camera.label)
     ) || cameras[0];
 
     await scanner.start(
-      camera.id,
+      selectedCamera.id,
       {
-        fps: 10,
-        qrbox: { width: 230, height: 230 }
+        fps:10,
+        qrbox:{width:230,height:230},
+        aspectRatio:1
       },
       onScanSuccess,
       function() {}
@@ -520,48 +796,60 @@ async function startScanner() {
 
     showStatus(
       "scanStatus",
-      "Scanner started. Point camera at participant QR code.",
+      "CAMERA READY — Point camera at participant QR code.",
       "success"
     );
 
   } catch(error) {
+
     scannerRunning = false;
+    scanner = null;
 
     showStatus(
       "scanStatus",
       "Camera error: " + error.message +
-      ". Allow camera permission and use HTTPS.",
+      ". Allow camera access and use HTTPS.",
       "error"
     );
 
   } finally {
-    document.getElementById("startScannerButton").disabled = false;
+    button.disabled = false;
   }
 }
 
 /********************************************************
- * QR SCAN RESULT
+ * QR SCAN SUCCESS
  ********************************************************/
 
 async function onScanSuccess(decodedText) {
 
-  if (scannedId) return;
+  if (scanInProgress) return;
 
   const id = String(decodedText).trim().toUpperCase();
 
   if (!/^CC-CST\d{6}$/.test(id)) {
-    showStatus("scanStatus", "Invalid Cockroach Club QR code.", "error");
+    showStatus(
+      "scanStatus",
+      "Invalid Cockroach Club QR code.",
+      "error"
+    );
     return;
   }
 
+  scanInProgress = true;
   scannedId = id;
 
   await stopScanner();
 
-  showStatus("scanStatus", "Verifying participant...", "info");
+  showStatus(
+    "scanStatus",
+    "QR detected. Verifying participant...",
+    "info"
+  );
 
   try {
-    const response = await callAPI("verify", { id: id });
+
+    const response = await callAPI("verify", {id:id});
 
     if (!response.success) {
       throw new Error(response.message || "Participant not found.");
@@ -569,39 +857,71 @@ async function onScanSuccess(decodedText) {
 
     currentParticipant = response;
 
-    document.getElementById("participantCard").innerHTML = `
-      <strong>Registration ID:</strong>
-      ${escapeHTML(response.registrationId)}<br>
-      <strong>Name:</strong> ${escapeHTML(response.fullName)}<br>
-      <strong>Mobile:</strong> ${escapeHTML(response.mobileNumber)}<br>
-      <strong>Age:</strong> ${escapeHTML(response.age)}<br>
-      <strong>Gender:</strong> ${escapeHTML(response.gender)}<br>
-      <strong>Location:</strong> ${escapeHTML(response.location)}<br>
-      <strong>Attendance:</strong> ${escapeHTML(response.attendanceStatus)}
-    `;
-
-    document.getElementById("participantCard").style.display = "block";
+    displayParticipant(response);
 
     if (String(response.attendanceStatus).toUpperCase() === "PRESENT") {
+
       showStatus(
         "scanStatus",
-        "Attendance already marked for this participant.",
+        "DUPLICATE ATTENDANCE — This participant is already marked PRESENT.",
         "error"
       );
+
+      document.getElementById("attendanceButton").style.display = "none";
+      document.getElementById("nextParticipantButton").style.display = "block";
+
     } else {
+
       showStatus(
         "scanStatus",
-        "Participant verified. Confirm attendance below.",
+        "PARTICIPANT VERIFIED — Confirm attendance below.",
         "success"
       );
 
       document.getElementById("attendanceButton").style.display = "block";
+      document.getElementById("nextParticipantButton").style.display = "none";
     }
 
   } catch(error) {
+
     showStatus("scanStatus", error.message, "error");
-    scannedId = "";
+
+    document.getElementById("nextParticipantButton").style.display = "block";
   }
+}
+
+/********************************************************
+ * DISPLAY PARTICIPANT
+ ********************************************************/
+
+function displayParticipant(person) {
+
+  const card = document.getElementById("participantCard");
+
+  card.innerHTML = `
+    <strong>Registration ID:</strong>
+    ${escapeHTML(person.registrationId)}<br>
+
+    <strong>Name:</strong>
+    ${escapeHTML(person.fullName)}<br>
+
+    <strong>Mobile:</strong>
+    ${escapeHTML(person.mobileNumber)}<br>
+
+    <strong>Age:</strong>
+    ${escapeHTML(person.age)}<br>
+
+    <strong>Gender:</strong>
+    ${escapeHTML(person.gender)}<br>
+
+    <strong>Location:</strong>
+    ${escapeHTML(person.location)}<br>
+
+    <strong>Attendance:</strong>
+    ${escapeHTML(person.attendanceStatus)}
+  `;
+
+  card.style.display = "block";
 }
 
 /********************************************************
@@ -612,7 +932,7 @@ async function confirmAttendance() {
 
   if (!currentParticipant || !scannedId) return;
 
-  const pin = document.getElementById("volunteerPin").value;
+  const pin = document.getElementById("volunteerPin").value.trim();
   const button = document.getElementById("attendanceButton");
 
   if (!pin) {
@@ -621,31 +941,39 @@ async function confirmAttendance() {
   }
 
   button.disabled = true;
-  button.textContent = "MARKING...";
+  button.textContent = "MARKING ATTENDANCE...";
 
   try {
+
     const response = await callAPI("attendance", {
-      id: scannedId,
-      pin: pin
+      id:scannedId,
+      pin:pin
     });
 
     if (!response.success) {
-      throw new Error(response.message);
+
+      if (response.alreadyMarked) {
+        throw new Error("Attendance was already marked.");
+      }
+
+      throw new Error(response.message || "Attendance failed.");
     }
+
+    currentParticipant.attendanceStatus = "PRESENT";
+
+    displayParticipant(currentParticipant);
 
     showStatus(
       "scanStatus",
-      "ATTENDANCE MARKED SUCCESSFULLY — " +
-      response.registrationId,
+      "ATTENDANCE MARKED SUCCESSFULLY!",
       "success"
     );
 
-    document.getElementById("attendanceButton").style.display = "none";
-
-    document.getElementById("participantCard").innerHTML +=
-      "<br><strong>Attendance:</strong> PRESENT";
+    button.style.display = "none";
+    document.getElementById("nextParticipantButton").style.display = "block";
 
   } catch(error) {
+
     showStatus("scanStatus", error.message, "error");
 
   } finally {
@@ -655,77 +983,59 @@ async function confirmAttendance() {
 }
 
 /********************************************************
+ * SCAN NEXT PARTICIPANT
+ ********************************************************/
+
+async function scanNextParticipant() {
+
+  scannedId = "";
+  currentParticipant = null;
+  scanInProgress = false;
+
+  document.getElementById("participantCard").style.display = "none";
+  document.getElementById("attendanceButton").style.display = "none";
+  document.getElementById("nextParticipantButton").style.display = "none";
+
+  await startScanner();
+}
+
+/********************************************************
  * STOP CAMERA
  ********************************************************/
 
 async function stopScanner() {
-  if (!scanner || !scannerRunning) return;
+
+  if (!scanner) {
+    scannerRunning = false;
+    return;
+  }
+
+  const oldScanner = scanner;
+  scanner = null;
 
   try {
-    await scanner.stop();
-    scanner.clear();
+
+    if (scannerRunning) {
+      await oldScanner.stop();
+    }
+
+    oldScanner.clear();
+
   } catch(error) {
-    console.log("Scanner stop:", error);
+    console.log("Scanner stopped or already inactive:", error.message);
   }
 
   scannerRunning = false;
-  scanner = null;
 }
 
 /********************************************************
- * RESET SCANNER FOR NEXT PARTICIPANT
+ * INITIAL LOAD
  ********************************************************/
 
-function resetScanner() {
-  scannedId = "";
-  currentParticipant = null;
-
-  document.getElementById("participantCard").style.display = "none";
-  document.getElementById("attendanceButton").style.display = "none";
-
-  showStatus("scanStatus", "Ready for next participant.", "info");
-}
-
-/********************************************************
- * SERVER DIAGNOSTIC
- ********************************************************/
-
-async function testServer() {
-  try {
-    const response = await callAPI("test");
-
-    if (response.success) {
-      alert("GOOGLE SERVER CONNECTION SUCCESSFUL");
-    } else {
-      alert("SERVER ERROR: " + response.message);
-    }
-
-  } catch(error) {
-    alert("SERVER CONNECTION FAILED: " + error.message);
-  }
-}
-
-/********************************************************
- * ADD RESET CONTROL TO SCANNER
- ********************************************************/
-
-const resetButton = document.createElement("button");
-resetButton.className = "main-btn";
-resetButton.textContent = "SCAN NEXT PARTICIPANT";
-resetButton.style.display = "none";
-resetButton.onclick = resetScanner;
-
-document.getElementById("scannerSection").appendChild(resetButton);
-
-document.getElementById("attendanceButton")
-.addEventListener("click", function() {
-  setTimeout(() => {
-    if (document.getElementById("attendanceButton").style.display === "none") {
-      resetButton.style.display = "block";
-    }
-  }, 300);
+window.addEventListener("load", function() {
+  loadDashboard();
 });
-
 </script>
+
 </body>
 </html>
