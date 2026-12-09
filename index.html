@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b0e">
+
 <title>Cockroach Club | Registration</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -14,8 +15,9 @@
   --gold: #e7bd68;
   --gold-light: #ffe2a0;
   --dark: #090b0e;
-  --panel: rgba(12,15,19,.94);
+  --panel: rgba(12,15,19,.96);
   --muted: #b8b4aa;
+  --border: rgba(231,189,104,.42);
 }
 
 * {
@@ -27,57 +29,95 @@
 html {
   min-height: 100%;
   background: var(--dark);
+  scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
-  background: var(--dark);
+  background:
+    radial-gradient(ellipse at center, #242019 0%, #090b0e 72%);
   color: white;
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* MOBILE POSTER - SHOWN AT THE TOP */
+/* =================================
+   MOBILE POSTER
+================================= */
 
 .mobile-poster {
   display: none;
   width: 100%;
+  padding: 10px;
   background: #090b0e;
   text-align: center;
-  padding: 12px 10px;
+  border-bottom: 1px solid rgba(231,189,104,.25);
 }
 
 .mobile-poster img {
   display: block;
   width: 100%;
   max-width: 650px;
-  max-height: 48vh;
+  max-height: 55vh;
+  height: auto;
   object-fit: contain;
   margin: 0 auto;
 }
 
-/* MAIN DESKTOP THREE-COLUMN LAYOUT */
+/* =================================
+   DESKTOP MAIN LAYOUT
+================================= */
 
 .page {
   width: 100%;
   min-height: 100vh;
-  padding: 35px 24px;
+  padding: 35px clamp(14px, 2.5vw, 40px);
+
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(420px, 540px) minmax(0, 1fr);
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(400px, 520px)
+    minmax(0, 1fr);
+
   align-items: center;
-  gap: 25px;
+  gap: clamp(12px, 2vw, 30px);
 }
 
-/* LEFT AND RIGHT POSTER PANELS */
+/* =================================
+   SIDE POSTERS
+================================= */
 
 .poster-side {
+  position: relative;
   width: 100%;
-  height: min(86vh, 950px);
-  min-height: 500px;
+  height: min(88vh, 1000px);
+  min-height: 520px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   overflow: hidden;
-  position: relative;
+  border-radius: 18px;
+}
+
+.poster-side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(9,11,14,.18),
+      transparent 35%,
+      transparent 65%,
+      rgba(9,11,14,.18)
+    );
+
+  border: 1px solid rgba(231,189,104,.15);
+  border-radius: inherit;
 }
 
 .poster-side img {
@@ -86,111 +126,145 @@ body {
   height: 100%;
   object-fit: contain;
   object-position: center;
-  filter: brightness(.85);
+  filter: brightness(.86);
 }
 
-/* CENTER REGISTRATION AREA */
+/* =================================
+   CENTER CONTENT
+================================= */
 
 .container {
   width: 100%;
-  max-width: 540px;
+  max-width: 520px;
   margin: 0 auto;
   position: relative;
   z-index: 2;
 }
 
-/* BRAND */
+/* =================================
+   BRAND HEADER
+================================= */
 
 .brand {
   text-align: center;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .logo {
   display: block;
-  width: 170px;
-  height: 170px;
+  width: 180px;
+  height: 180px;
   object-fit: contain;
-  margin: 0 auto 16px;
-  filter: drop-shadow(0 8px 20px rgba(0,0,0,.65));
+  margin: 0 auto 14px;
+
+  filter:
+    drop-shadow(0 8px 20px rgba(0,0,0,.8));
 }
 
 .brand h1 {
-  font-size: clamp(27px, 4vw, 39px);
+  font-size: clamp(27px, 3vw, 38px);
   font-weight: 900;
   letter-spacing: 4px;
   color: var(--gold-light);
   text-transform: uppercase;
-  text-shadow: 0 3px 15px #000;
+
+  text-shadow:
+    0 3px 15px rgba(0,0,0,.9);
 }
 
 .brand p {
-  margin-top: 9px;
+  margin-top: 10px;
   font-size: 11px;
   letter-spacing: 4px;
   color: #e6ded0;
 }
 
 .gold-line {
-  width: 75px;
+  width: 85px;
   height: 2px;
   background: var(--gold);
-  margin: 18px auto;
+  margin: 20px auto 0;
+  box-shadow: 0 0 12px rgba(231,189,104,.4);
 }
 
-/* REGISTRATION PANEL */
+/* =================================
+   REGISTRATION CARD
+================================= */
 
 .panel {
+  width: 100%;
+  padding: 32px;
+
   background: var(--panel);
-  border: 1px solid rgba(231,189,104,.48);
+
+  border: 1px solid var(--border);
   border-radius: 20px;
-  padding: 30px;
-  box-shadow: 0 25px 75px rgba(0,0,0,.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 25px 75px rgba(0,0,0,.72),
+    0 0 30px rgba(231,189,104,.06);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .panel h2 {
   text-align: center;
-  font-size: 22px;
+  font-size: 23px;
   letter-spacing: 1px;
-  margin-bottom: 8px;
+  color: white;
+  margin-bottom: 9px;
 }
 
 .description {
   text-align: center;
   color: var(--muted);
   font-size: 13px;
-  margin-bottom: 25px;
+  line-height: 1.6;
+  margin-bottom: 27px;
 }
 
+/* =================================
+   FORM FIELDS
+================================= */
+
 .form-group {
-  margin-bottom: 17px;
+  margin-bottom: 18px;
 }
 
 label {
   display: block;
   color: var(--gold-light);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: bold;
-  margin-bottom: 8px;
+  letter-spacing: .7px;
+  margin-bottom: 9px;
 }
 
-input, select {
+input,
+select {
   display: block;
   width: 100%;
-  padding: 15px;
+  min-height: 49px;
+
+  padding: 14px 15px;
+
   border: 1px solid rgba(255,255,255,.17);
   border-radius: 10px;
+
   background: #171a1f;
   color: white;
+
   font-size: 15px;
   outline: none;
+
+  transition: border-color .2s, box-shadow .2s;
 }
 
-input:focus, select:focus {
+input:focus,
+select:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(231,189,104,.12);
+  box-shadow: 0 0 0 3px rgba(231,189,104,.13);
 }
 
 input::placeholder {
@@ -202,39 +276,59 @@ select option {
   color: white;
 }
 
-/* SUBMIT BUTTON */
+/* =================================
+   SUBMIT BUTTON
+================================= */
 
 .submit {
+  display: block;
   width: 100%;
-  padding: 17px;
-  margin-top: 8px;
-  border: 0;
+  min-height: 54px;
+
+  padding: 16px;
+  margin-top: 9px;
+
+  border: none;
   border-radius: 10px;
-  background: linear-gradient(110deg,#f6dc9b,#c18a35);
+
+  background:
+    linear-gradient(110deg,#ffe5a8,#e7bd68,#b98132);
+
   color: #17120a;
-  font-size: 15px;
+
+  font-size: 14px;
   font-weight: 900;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
+
   cursor: pointer;
+
+  box-shadow:
+    0 6px 20px rgba(0,0,0,.3);
+
   transition: .2s;
 }
 
 .submit:hover {
   filter: brightness(1.1);
+  transform: translateY(-1px);
 }
 
 .submit:disabled {
   opacity: .55;
   cursor: wait;
+  transform: none;
 }
 
-/* STATUS MESSAGES */
+/* =================================
+   STATUS MESSAGE
+================================= */
 
 .message {
   display: none;
-  padding: 13px;
+  padding: 14px;
   border-radius: 9px;
-  margin-top: 17px;
+  margin-top: 18px;
+
   font-size: 14px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -254,31 +348,38 @@ select option {
   color: #ffc1c1;
 }
 
-/* REGISTRATION RESULT */
+/* =================================
+   REGISTRATION RESULT
+================================= */
 
 .result {
   display: none;
-  margin-top: 23px;
-  padding: 22px 15px;
+  margin-top: 24px;
+  padding: 24px 15px;
+
   text-align: center;
-  border: 1px solid rgba(231,189,104,.4);
+
+  border: 1px solid var(--border);
   border-radius: 14px;
+
   background: rgba(255,255,255,.045);
 }
 
 .result h3 {
   color: var(--gold-light);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  font-size: 18px;
 }
 
 .result p {
   color: var(--muted);
   font-size: 13px;
+  line-height: 1.6;
 }
 
 .reg-id {
-  margin: 12px 0;
-  font-size: 21px;
+  margin: 14px 0;
+  font-size: 22px;
   font-weight: 900;
   color: white;
   overflow-wrap: anywhere;
@@ -287,29 +388,42 @@ select option {
 #qrcode {
   display: flex;
   justify-content: center;
+  align-items: center;
+
   width: fit-content;
-  margin: 18px auto;
+  margin: 20px auto;
   padding: 12px;
+
   background: white;
   border-radius: 9px;
 }
 
 .download {
-  padding: 13px 20px;
+  padding: 14px 20px;
+
   border: 0;
   border-radius: 8px;
+
   background: var(--gold);
   color: #15100a;
+
   font-weight: 900;
   cursor: pointer;
 }
 
-/* ATTENDANCE LINK */
+.download:hover {
+  filter: brightness(1.1);
+}
+
+/* =================================
+   ATTENDANCE LINK
+================================= */
 
 .attendance-link {
   display: block;
   text-align: center;
-  margin-top: 22px;
+  margin-top: 23px;
+
   color: var(--gold-light);
   font-size: 13px;
   font-weight: bold;
@@ -321,63 +435,76 @@ select option {
   text-decoration: underline;
 }
 
-/* FOOTER */
+/* =================================
+   FOOTER
+================================= */
 
 .footer {
   text-align: center;
   color: #eee4d0;
+
   font-size: 10px;
-  letter-spacing: 2px;
-  margin-top: 24px;
-  line-height: 1.6;
+  letter-spacing: 1.5px;
+  line-height: 1.7;
+
+  margin-top: 25px;
+  padding-bottom: 10px;
 }
 
-/* TABLET AND SMALL DESKTOP */
+/* =================================
+   TABLET
+================================= */
 
-@media (max-width: 1000px) and (min-width: 701px) {
+@media (max-width: 1050px) and (min-width: 761px) {
+
   .page {
-    grid-template-columns: minmax(0, .65fr) minmax(390px, 540px) minmax(0, .65fr);
-    gap: 12px;
-    padding: 25px 12px;
-  }
-
-  .poster-side {
-    height: 75vh;
-    min-height: 400px;
-  }
-
-  .panel {
-    padding: 24px 20px;
-  }
-}
-
-/* MOBILE LAYOUT */
-
-@media (max-width: 700px) {
-
-  body {
-    min-height: 100%;
-  }
-
-  /* Show poster at top */
-
-  .mobile-poster {
     display: block;
+    padding: 35px 20px;
   }
-
-  /* Hide desktop side posters */
 
   .poster-side {
     display: none;
   }
 
-  /* One-column natural scrolling page */
+  .container {
+    max-width: 540px;
+  }
+
+  .brand h1 {
+    font-size: 36px;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 760px) {
+
+  body {
+    min-height: 100%;
+    background: #090b0e;
+  }
+
+  /* Poster at the top */
+
+  .mobile-poster {
+    display: block;
+  }
+
+  /* Hide desktop posters */
+
+  .poster-side {
+    display: none;
+  }
+
+  /* Natural vertical scrolling */
 
   .page {
     display: block;
     width: 100%;
     min-height: auto;
-    padding: 15px 12px 30px;
+    padding: 22px 13px 32px;
   }
 
   .container {
@@ -391,8 +518,9 @@ select option {
   }
 
   .logo {
-    width: 135px;
-    height: 135px;
+    width: 145px;
+    height: 145px;
+    margin-bottom: 12px;
   }
 
   .brand h1 {
@@ -401,31 +529,71 @@ select option {
   }
 
   .brand p {
+    font-size: 10px;
     letter-spacing: 2px;
   }
 
-  .panel {
-    padding: 23px 18px;
-  }
-
-  .footer {
-    margin-bottom: 15px;
-  }
-}
-
-/* VERY SMALL PHONES */
-
-@media (max-width: 360px) {
-  .brand h1 {
-    font-size: 25px;
+  .gold-line {
+    margin-top: 17px;
   }
 
   .panel {
-    padding: 20px 14px;
+    padding: 25px 19px;
+    border-radius: 17px;
+  }
+
+  .panel h2 {
+    font-size: 21px;
+  }
+
+  .form-group {
+    margin-bottom: 17px;
+  }
+
+  input,
+  select {
+    min-height: 50px;
+    font-size: 16px;
   }
 
   .submit {
+    min-height: 55px;
     font-size: 13px;
+  }
+
+  .attendance-link {
+    margin-top: 25px;
+  }
+
+  .footer {
+    margin-bottom: 10px;
+  }
+}
+
+/* =================================
+   SMALL PHONES
+================================= */
+
+@media (max-width: 360px) {
+
+  .mobile-poster {
+    padding: 7px;
+  }
+
+  .mobile-poster img {
+    max-height: 45vh;
+  }
+
+  .brand h1 {
+    font-size: 24px;
+  }
+
+  .panel {
+    padding: 21px 14px;
+  }
+
+  .submit {
+    font-size: 12px;
     letter-spacing: 1px;
   }
 }
@@ -434,7 +602,7 @@ select option {
 
 <body>
 
-<!-- MOBILE POSTER AT THE TOP -->
+<!-- MOBILE POSTER -->
 <div class="mobile-poster">
   <img
     src="./images/poster.png"
@@ -442,10 +610,10 @@ select option {
   >
 </div>
 
-<!-- DESKTOP THREE-COLUMN PAGE -->
+<!-- MAIN PAGE -->
 <main class="page">
 
-  <!-- LEFT POSTER -->
+  <!-- LEFT DESKTOP POSTER -->
   <aside class="poster-side">
     <img
       src="./images/poster.png"
@@ -456,6 +624,7 @@ select option {
   <!-- CENTER REGISTRATION -->
   <div class="container">
 
+    <!-- BRAND HEADER -->
     <header class="brand">
 
       <img
@@ -473,6 +642,7 @@ select option {
 
     </header>
 
+    <!-- REGISTRATION CARD -->
     <section class="panel">
 
       <h2>Audience Registration</h2>
@@ -553,6 +723,7 @@ select option {
 
       <div id="statusMessage" class="message"></div>
 
+      <!-- REGISTRATION RESULT -->
       <div id="result" class="result">
 
         <h3>REGISTRATION CONFIRMED</h3>
@@ -581,17 +752,19 @@ select option {
 
     </section>
 
+    <!-- VOLUNTEER ATTENDANCE -->
     <a class="attendance-link" href="./attendance.html">
       VOLUNTEER ATTENDANCE LOGIN →
     </a>
 
+    <!-- FOOTER -->
     <footer class="footer">
       COCKROACH CLUB • OFFICIAL REGISTRATION PLATFORM
     </footer>
 
   </div>
 
-  <!-- RIGHT POSTER -->
+  <!-- RIGHT DESKTOP POSTER -->
   <aside class="poster-side">
     <img
       src="./images/poster.png"
