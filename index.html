@@ -451,29 +451,51 @@ select option {
   padding-bottom: 10px;
 }
 
-/* =================================
-   TABLET
-================================= */
 
-@media (max-width: 1050px) and (min-width: 761px) {
+/* TABLET AND DESKTOP THREE-COLUMN LAYOUT */
+
+@media (min-width: 761px) {
 
   .page {
-    display: block;
-    padding: 35px 20px;
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(340px, 500px)
+      minmax(0, 1fr);
+
+    gap: 16px;
+    padding: 25px 16px;
+
+    align-items: center;
   }
 
   .poster-side {
-    display: none;
+    display: flex;
+    width: 100%;
+    height: 82vh;
+    min-height: 400px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .poster-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   .container {
-    max-width: 540px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
   }
 
-  .brand h1 {
-    font-size: 36px;
+  .panel {
+    padding: 25px 22px;
   }
 }
+
 
 /* =================================
    MOBILE
