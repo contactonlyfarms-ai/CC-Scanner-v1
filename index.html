@@ -14,7 +14,7 @@
   --gold: #e7bd68;
   --gold-light: #ffe2a0;
   --dark: #090b0e;
-  --panel: rgba(12,15,19,.88);
+  --panel: rgba(12,15,19,.94);
   --muted: #b8b4aa;
 }
 
@@ -26,6 +26,7 @@
 
 html {
   min-height: 100%;
+  background: var(--dark);
 }
 
 body {
@@ -35,48 +36,67 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* FULL-SCREEN POSTER BACKGROUND */
+/* MOBILE POSTER - SHOWN AT THE TOP */
 
-.background {
-  position: fixed;
-  top: 0;
-  left: 0;
+.mobile-poster {
+  display: none;
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  z-index: 0;
-  overflow: hidden;
-
-  background-image: url("./images/poster.png");
-  background-size: contain;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-attachment: scroll;
+  background: #090b0e;
+  text-align: center;
+  padding: 12px 10px;
 }
 
-.background::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,.20);
+.mobile-poster img {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  max-height: 48vh;
+  object-fit: contain;
+  margin: 0 auto;
 }
 
-/* PAGE */
+/* MAIN DESKTOP THREE-COLUMN LAYOUT */
 
 .page {
-  position: relative;
-  z-index: 1;
+  width: 100%;
   min-height: 100vh;
-  min-height: 100dvh;
-  padding: 35px 15px;
+  padding: 35px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 540px) minmax(0, 1fr);
+  align-items: center;
+  gap: 25px;
+}
+
+/* LEFT AND RIGHT POSTER PANELS */
+
+.poster-side {
+  width: 100%;
+  height: min(86vh, 950px);
+  min-height: 500px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  position: relative;
 }
+
+.poster-side img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: brightness(.85);
+}
+
+/* CENTER REGISTRATION AREA */
 
 .container {
   width: 100%;
   max-width: 540px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
 }
 
 /* BRAND */
@@ -96,7 +116,7 @@ body {
 }
 
 .brand h1 {
-  font-size: clamp(27px,6vw,39px);
+  font-size: clamp(27px, 4vw, 39px);
   font-weight: 900;
   letter-spacing: 4px;
   color: var(--gold-light);
@@ -109,7 +129,6 @@ body {
   font-size: 11px;
   letter-spacing: 4px;
   color: #e6ded0;
-  text-shadow: 0 2px 8px #000;
 }
 
 .gold-line {
@@ -123,10 +142,10 @@ body {
 
 .panel {
   background: var(--panel);
-  border: 1px solid rgba(231,189,104,.40);
+  border: 1px solid rgba(231,189,104,.48);
   border-radius: 20px;
   padding: 30px;
-  box-shadow: 0 25px 75px rgba(0,0,0,.65);
+  box-shadow: 0 25px 75px rgba(0,0,0,.75);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -163,7 +182,7 @@ input, select {
   padding: 15px;
   border: 1px solid rgba(255,255,255,.17);
   border-radius: 10px;
-  background: rgba(255,255,255,.07);
+  background: #171a1f;
   color: white;
   font-size: 15px;
   outline: none;
@@ -296,7 +315,6 @@ select option {
   font-weight: bold;
   text-decoration: none;
   letter-spacing: 1px;
-  text-shadow: 0 2px 8px #000;
 }
 
 .attendance-link:hover {
@@ -311,19 +329,65 @@ select option {
   font-size: 10px;
   letter-spacing: 2px;
   margin-top: 24px;
-  text-shadow: 0 2px 8px #000;
+  line-height: 1.6;
 }
 
-/* MOBILE */
+/* TABLET AND SMALL DESKTOP */
 
-@media(max-width:480px) {
-
+@media (max-width: 1000px) and (min-width: 701px) {
   .page {
-    padding: 22px 12px;
+    grid-template-columns: minmax(0, .65fr) minmax(390px, 540px) minmax(0, .65fr);
+    gap: 12px;
+    padding: 25px 12px;
+  }
+
+  .poster-side {
+    height: 75vh;
+    min-height: 400px;
   }
 
   .panel {
-    padding: 23px 18px;
+    padding: 24px 20px;
+  }
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 700px) {
+
+  body {
+    min-height: 100%;
+  }
+
+  /* Show poster at top */
+
+  .mobile-poster {
+    display: block;
+  }
+
+  /* Hide desktop side posters */
+
+  .poster-side {
+    display: none;
+  }
+
+  /* One-column natural scrolling page */
+
+  .page {
+    display: block;
+    width: 100%;
+    min-height: auto;
+    padding: 15px 12px 30px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .brand {
+    margin-bottom: 20px;
   }
 
   .logo {
@@ -332,11 +396,37 @@ select option {
   }
 
   .brand h1 {
+    font-size: 29px;
     letter-spacing: 2px;
   }
 
   .brand p {
     letter-spacing: 2px;
+  }
+
+  .panel {
+    padding: 23px 18px;
+  }
+
+  .footer {
+    margin-bottom: 15px;
+  }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 360px) {
+  .brand h1 {
+    font-size: 25px;
+  }
+
+  .panel {
+    padding: 20px 14px;
+  }
+
+  .submit {
+    font-size: 13px;
+    letter-spacing: 1px;
   }
 }
 </style>
@@ -344,146 +434,171 @@ select option {
 
 <body>
 
-<!-- BACKGROUND POSTER -->
-<div class="background"></div>
-
-<main class="page">
-<div class="container">
-
-<header class="brand">
-
+<!-- MOBILE POSTER AT THE TOP -->
+<div class="mobile-poster">
   <img
-    class="logo"
-    src="./images/logo.png"
-    alt="Cockroach Club"
-    onerror="this.style.display='none'"
+    src="./images/poster.png"
+    alt="Cockroach Club event poster"
   >
+</div>
 
-  <h1>COCKROACH CLUB</h1>
+<!-- DESKTOP THREE-COLUMN PAGE -->
+<main class="page">
 
-  <p>Educate • Agitate • Organize</p>
-
-  <div class="gold-line"></div>
-
-</header>
-
-<section class="panel">
-
-  <h2>Audience Registration</h2>
-
-  <p class="description">
-    Join the Cockroach Club community
-  </p>
-
-  <form id="registrationForm">
-
-    <div class="form-group">
-      <label for="fullName">FULL NAME *</label>
-      <input
-        id="fullName"
-        type="text"
-        placeholder="Enter your full name"
-        autocomplete="name"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="mobile">MOBILE NUMBER *</label>
-      <input
-        id="mobile"
-        type="tel"
-        placeholder="10-digit mobile number"
-        inputmode="numeric"
-        maxlength="10"
-        pattern="[0-9]{10}"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="age">AGE *</label>
-      <input
-        id="age"
-        type="number"
-        placeholder="Enter your age"
-        min="1"
-        max="120"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="gender">GENDER *</label>
-      <select id="gender" required>
-        <option value="">Select gender</option>
-        <option value="Male">Male</option>
-        <option value="Female">Female</option>
-        <option value="Non-Binary">Non-Binary</option>
-        <option value="Prefer not to say">Prefer not to say</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="location">LOCATION *</label>
-      <input
-        id="location"
-        type="text"
-        placeholder="City / Location"
-        autocomplete="address-level2"
-        required
-      >
-    </div>
-
-    <button
-      class="submit"
-      id="submitButton"
-      type="submit"
+  <!-- LEFT POSTER -->
+  <aside class="poster-side">
+    <img
+      src="./images/poster.png"
+      alt="Cockroach Club poster"
     >
-      COMPLETE REGISTRATION
-    </button>
+  </aside>
 
-  </form>
+  <!-- CENTER REGISTRATION -->
+  <div class="container">
 
-  <div id="statusMessage" class="message"></div>
+    <header class="brand">
 
-  <div id="result" class="result">
+      <img
+        class="logo"
+        src="./images/logo.png"
+        alt="Cockroach Club"
+        onerror="this.style.display='none'"
+      >
 
-    <h3>REGISTRATION CONFIRMED</h3>
+      <h1>COCKROACH CLUB</h1>
 
-    <p>Your unique registration ID</p>
+      <p>Educate • Agitate • Organize</p>
 
-    <div id="registrationId" class="reg-id"></div>
+      <div class="gold-line"></div>
 
-    <p>Your personal QR code</p>
+    </header>
 
-    <div id="qrcode"></div>
+    <section class="panel">
 
-    <button
-      type="button"
-      class="download"
-      id="downloadQR"
-    >
-      DOWNLOAD MY QR CODE
-    </button>
+      <h2>Audience Registration</h2>
 
-    <p style="margin-top:14px">
-      Keep this QR code safe and show it at the event.
-    </p>
+      <p class="description">
+        Join the Cockroach Club community
+      </p>
+
+      <form id="registrationForm">
+
+        <div class="form-group">
+          <label for="fullName">FULL NAME *</label>
+          <input
+            id="fullName"
+            type="text"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="mobile">MOBILE NUMBER *</label>
+          <input
+            id="mobile"
+            type="tel"
+            placeholder="10-digit mobile number"
+            inputmode="numeric"
+            maxlength="10"
+            pattern="[0-9]{10}"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="age">AGE *</label>
+          <input
+            id="age"
+            type="number"
+            placeholder="Enter your age"
+            min="1"
+            max="120"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="gender">GENDER *</label>
+          <select id="gender" required>
+            <option value="">Select gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Non-Binary">Non-Binary</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="location">LOCATION *</label>
+          <input
+            id="location"
+            type="text"
+            placeholder="City / Location"
+            autocomplete="address-level2"
+            required
+          >
+        </div>
+
+        <button
+          class="submit"
+          id="submitButton"
+          type="submit"
+        >
+          COMPLETE REGISTRATION
+        </button>
+
+      </form>
+
+      <div id="statusMessage" class="message"></div>
+
+      <div id="result" class="result">
+
+        <h3>REGISTRATION CONFIRMED</h3>
+
+        <p>Your unique registration ID</p>
+
+        <div id="registrationId" class="reg-id"></div>
+
+        <p>Your personal QR code</p>
+
+        <div id="qrcode"></div>
+
+        <button
+          type="button"
+          class="download"
+          id="downloadQR"
+        >
+          DOWNLOAD MY QR CODE
+        </button>
+
+        <p style="margin-top:14px">
+          Keep this QR code safe and show it at the event.
+        </p>
+
+      </div>
+
+    </section>
+
+    <a class="attendance-link" href="./attendance.html">
+      VOLUNTEER ATTENDANCE LOGIN →
+    </a>
+
+    <footer class="footer">
+      COCKROACH CLUB • OFFICIAL REGISTRATION PLATFORM
+    </footer>
 
   </div>
 
-</section>
+  <!-- RIGHT POSTER -->
+  <aside class="poster-side">
+    <img
+      src="./images/poster.png"
+      alt="Cockroach Club poster"
+    >
+  </aside>
 
-<a class="attendance-link" href="./attendance.html">
-  VOLUNTEER ATTENDANCE LOGIN →
-</a>
-
-<footer class="footer">
-  COCKROACH CLUB • OFFICIAL REGISTRATION PLATFORM
-</footer>
-
-</div>
 </main>
 
 <script>
