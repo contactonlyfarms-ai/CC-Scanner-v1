@@ -34,7 +34,18 @@ body {
 .background {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -2;
+  background-image: url("./images/poster.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.30);
 }
 
 .background img {
